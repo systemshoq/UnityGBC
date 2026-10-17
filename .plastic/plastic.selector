@@ -1,0 +1,4 @@
+repository "JumpGame 2026-09-13_15-42-05/JumpGame@20067637429703@cloud"
+  path "/"
+    br "/main"
+    co "/main"
