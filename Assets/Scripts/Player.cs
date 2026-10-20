@@ -6,6 +6,7 @@ using static Macros;
 public class Player : MonoBehaviour
 {
     public StartGameUI startGameUI;
+    public PlayerControlsUI playerControlsUI;
     public Animator animator;
     public Rigidbody2D rb;
     public SpriteRenderer sr;
@@ -58,6 +59,8 @@ public class Player : MonoBehaviour
 
         startGameUI = FindAnyObjectByType<StartGameUI>();
         startGameUI.OnGameStart += EnablePhysics;
+
+        playerControlsUI = FindAnyObjectByType<PlayerControlsUI>();
 
         player_state = PlayerState.FREE;
         rb.gravityScale = 0f;
@@ -136,10 +139,10 @@ public class Player : MonoBehaviour
 
     void CheckForMovementKeyPresses(Keyboard keyboard)
     {
-        right_key = keyboard.dKey.isPressed;
-        up_key = keyboard.wKey.isPressed;
-        left_key = keyboard.aKey.isPressed;
-        down_key = keyboard.sKey.isPressed;
+        right_key = keyboard.dKey.isPressed || playerControlsUI.rightArrowButtonClicked;
+        up_key = keyboard.wKey.isPressed || playerControlsUI.upArrowButtonClicked;
+        left_key = keyboard.aKey.isPressed || playerControlsUI.leftArrowButtonClicked;
+        down_key = keyboard.sKey.isPressed || playerControlsUI.downArrowButtonClicked;
     }
 
     void SetPlayerDirectionSprite()
