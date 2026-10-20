@@ -2,7 +2,6 @@ using System;
 using UnityEngine;
 using static Macros;
 using static Player;
-using static UnityEditor.PlayerSettings;
 
 public class CameraManager : MonoBehaviour
 {

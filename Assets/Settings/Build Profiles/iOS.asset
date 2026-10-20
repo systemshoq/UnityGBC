@@ -20,8 +20,11 @@ MonoBehaviour:
     rid: 2743389579366367250
   m_ActivePlatformGuid: 
   m_AdditionalPlatformBuildSettings: []
-  m_OverrideGlobalSceneList: 0
-  m_Scenes: []
+  m_OverrideGlobalSceneList: 1
+  m_Scenes:
+  - m_enabled: 1
+    m_path: Assets/Scenes/HomeTurf.unity
+    m_guid: a92a11bb486a07f47bf9d68ac1a24dc0
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
