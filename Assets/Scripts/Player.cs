@@ -232,7 +232,7 @@ public class Player : MonoBehaviour
                  && Mathf.Abs(viewBottom - worldMinY) > eps)
         {
             Debug.Log("Going DOWN");
-            screenTransitionTargetY = x - viewH - (0.5f * uiHeight) + (camera.orthographicSize * camera.aspect);
+            screenTransitionTargetY = viewBottom - camera.orthographicSize;
             BeginTransition(DOWN, screenTransitionTargetY);
         }
         else if (up_key
@@ -240,7 +240,7 @@ public class Player : MonoBehaviour
                  && Mathf.Abs(viewTop - worldMaxY) > eps)
         {
             Debug.Log("Going UPPPPP");
-            screenTransitionTargetY = x + viewH + (0.5f * uiHeight) - (camera.orthographicSize * camera.aspect);
+            screenTransitionTargetY = viewTop + camera.orthographicSize;
             Debug.Log($"THIS THIS THIS screenTransitionTargetY: {screenTransitionTargetY}");
             BeginTransition(UP, screenTransitionTargetY);
         }

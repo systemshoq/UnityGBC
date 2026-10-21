@@ -62,13 +62,14 @@ public class CameraManager : MonoBehaviour
 
     void UpdateWhileTransitioning()
     {
+        float deltaTime = Time.fixedDeltaTime;
         switch (camera_transition_direction)
         {
             case RIGHT:
                 Vector3 pos_right = camera.transform.position;
                 if (pos_right.x < target_camera_position)
                 {
-                    pos_right.x = Mathf.MoveTowards(pos_right.x, target_camera_position, 10f * Time.fixedDeltaTime);
+                    pos_right.x = Mathf.MoveTowards(pos_right.x, target_camera_position, 10f * deltaTime);
                     camera.transform.position = pos_right;
                 }
                 else
@@ -81,7 +82,7 @@ public class CameraManager : MonoBehaviour
                 Vector3 pos_up = camera.transform.position;
                 if (pos_up.y < target_camera_position)
                 {
-                    pos_up.y = Mathf.MoveTowards(pos_up.y, target_camera_position, 10f * Time.fixedDeltaTime);
+                    pos_up.y = Mathf.MoveTowards(pos_up.y, target_camera_position, 10f * deltaTime);
                     camera.transform.position = pos_up;
                 }
                 else
@@ -94,7 +95,7 @@ public class CameraManager : MonoBehaviour
                 Vector3 pos_left = camera.transform.position;
                 if (pos_left.x > target_camera_position)
                 {
-                    pos_left.x = Mathf.MoveTowards(pos_left.x, target_camera_position, 10f * Time.fixedDeltaTime);
+                    pos_left.x = Mathf.MoveTowards(pos_left.x, target_camera_position, 10f * deltaTime);
                     camera.transform.position = pos_left;
                 }
                 else
@@ -107,7 +108,7 @@ public class CameraManager : MonoBehaviour
                 Vector3 pos_down = camera.transform.position;
                 if (pos_down.y > target_camera_position)
                 {
-                    pos_down.y = Mathf.MoveTowards(pos_down.y, target_camera_position, 10f * Time.fixedDeltaTime);
+                    pos_down.y = Mathf.MoveTowards(pos_down.y, target_camera_position, 10f * deltaTime);
                     camera.transform.position = pos_down;
                 }
                 else
