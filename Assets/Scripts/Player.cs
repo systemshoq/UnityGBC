@@ -84,8 +84,11 @@ public class Player : MonoBehaviour
        // do something when player collides with object, per object's Tag
     }
 
-    void Update()
+
+    void FixedUpdate()
     {
+        rb.linearVelocity = new Vector2(x_speed, y_speed);
+
         switch (player_state)
         {
             case PlayerState.FREE:
@@ -97,12 +100,6 @@ public class Player : MonoBehaviour
             default:
                 break;
         }
-
-    }
-
-    void FixedUpdate()
-    {
-        rb.linearVelocity = new Vector2(x_speed, y_speed);
     }
 
     void UpdateWhileFree()
@@ -230,7 +227,7 @@ public class Player : MonoBehaviour
                  && Mathf.Abs(viewBottom - worldMinY) > eps)
         {
             Debug.Log("Going DOWN");
-            screenTransitionTargetY = viewBottom - viewH - (0.5f * uiHeight) + (camera.orthographicSize * camera.aspect);
+            screenTransitionTargetY = x - viewH - (0.5f * uiHeight) + (camera.orthographicSize * camera.aspect);
             BeginTransition(DOWN, screenTransitionTargetY);
         }
         else if (up_key
@@ -238,7 +235,7 @@ public class Player : MonoBehaviour
                  && Mathf.Abs(viewTop - worldMaxY) > eps)
         {
             Debug.Log("Going UPPPPP");
-            screenTransitionTargetY = viewTop + viewH + (0.5f * uiHeight) - (camera.orthographicSize * camera.aspect);
+            screenTransitionTargetY = x + viewH + (0.5f * uiHeight) - (camera.orthographicSize * camera.aspect);
             Debug.Log($"THIS THIS THIS screenTransitionTargetY: {screenTransitionTargetY}");
             BeginTransition(UP, screenTransitionTargetY);
         }
