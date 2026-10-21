@@ -180,7 +180,12 @@ public class Player : MonoBehaviour
 
     void SetPlayerMovementSpeedInEachDirection()
     {
-        // diagonally
+        float x = (right_key ? 1 : 0) - (left_key ? 1 : 0);
+        float y = (up_key ? 1 : 0) - (down_key ? 1 : 0);
+        Vector2 dir = new Vector2(x, y);
+        if (dir.sqrMagnitude > 1f) dir.Normalize();
+        x_speed = dir.x * movement_speed;
+        y_speed = dir.y * movement_speed;// diagonally
         if ((right_key && up_key) || (right_key && down_key) || (left_key && up_key) || (left_key && down_key)) {
             x_speed = ((right_key ? 1 : 0) - (left_key ? 1 : 0)) * movement_speed * 0.65f;
             y_speed = ((up_key ? 1 : 0) - (down_key ? 1 : 0)) * movement_speed * 0.65f;
