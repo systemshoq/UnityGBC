@@ -1,0 +1,37 @@
+10/7/26:
+
+	Currently working on player movement. 
+	
+	TODO:
+		Revisit Player.cs, learn how to update position after each check for input and subsequent application of movement
+		speed per direction. The RigidBody needs to be updated when updating the position based on the calculated x_speed and y_speed.
+		Reference scr_playerState_free in SkipTrace Gamemaker project. Also need to implement state machine(s), but that will be after movement
+		works as intended, with the proper animations per direction.
+
+
+
+
+
+10/20/26:
+
+	TODO:
+		Player needs to only be moved in the direction of camera transition when changing 
+		screens in all 4 directions. Right now, sometimes if two directions are held when
+		transitioning screens, the camera will go the correct direction (camera right),
+		but the player might be moved upward if that key is held at the time of camera 
+		transition. Player should only auto move in the direction of the camera motion.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
