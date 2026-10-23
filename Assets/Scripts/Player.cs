@@ -1,4 +1,5 @@
 using System;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static Macros;
@@ -12,7 +13,7 @@ public class Player : MonoBehaviour
     public SpriteRenderer sr;
     public Camera camera;
     
-    public enum PlayerState { FREE, CAMERA_TRANSITIONING }
+    public enum PlayerState { FREE, CAMERA_TRANSITIONING, ACTION_KEY_PRESSED }
     public event Action <int, float> OnScreenTransitioning;
     [SerializeField] private float movement_speed = 0;
     [SerializeField] private float x_speed = 0;
@@ -24,28 +25,39 @@ public class Player : MonoBehaviour
     public bool left_key { get; private set; }
     public bool down_key { get; private set; }
 
+    public bool right_action { get; private set; }
+    public bool left_action { get; private set; }
+
+    private int right_equipment{ get; set; }
+    private int left_equipment { get; set; }
+
     public float worldMinX = 0f, worldMaxX = 40f;
     public float worldMinY = 0f, worldMaxY = 22.5f;
 
-    int transition_direction;
-
-    float screenTransitionTargetX, screenTransitionTargetY;
-    bool canAcceptInput = true;
-
     PlayerState player_state;
 
+    private int transition_direction;
+    private float screenTransitionTargetX, screenTransitionTargetY;
+
+    private bool can_accept_input = true;
+    private bool action_key_pressed = false;
     private int current_direction = DOWN;
+    private int action_direction = DOWN;
     private int[] sprites = new int[4];
+    private int[] right_action_sprites = new int[4];
+    private int[] left_action_sprites = new int[4];
 
     static readonly int walk_right_hash = Animator.StringToHash("walking_right");
     static readonly int walk_up_hash = Animator.StringToHash("walking_up");
     static readonly int walk_left_hash = Animator.StringToHash("walking_left");
     static readonly int walk_down_hash = Animator.StringToHash("walking_down");
 
+    static readonly int attack_right_fist_hash = Animator.StringToHash("attack_right_fist");
+    static readonly int attack_up_fist_hash = Animator.StringToHash("attack_up_fist");
+    static readonly int attack_left_fist_hash = Animator.StringToHash("attack_left_fist");
+    static readonly int attack_down_fist_hash = Animator.StringToHash("attack_down_fist");
+
     public float uiHeight = 16f; // UI_HEIGHT in world units
-
-
-
 
 
     void Start()
@@ -71,6 +83,19 @@ public class Player : MonoBehaviour
         sprites[LEFT] = walk_left_hash;
         sprites[DOWN] = walk_down_hash;
 
+        right_action_sprites[RIGHT] = attack_right_fist_hash;
+        right_action_sprites[UP] = attack_up_fist_hash;
+        right_action_sprites[LEFT] = attack_left_fist_hash;
+        right_action_sprites[DOWN] = attack_down_fist_hash;
+
+        left_action_sprites[RIGHT] = attack_right_fist_hash;
+        left_action_sprites[UP] = attack_up_fist_hash;
+        left_action_sprites[LEFT] = attack_left_fist_hash;
+        left_action_sprites[DOWN] = attack_down_fist_hash;
+
+
+        right_equipment = 0;
+        left_equipment = 0;
     }
 
     void EnablePhysics()
@@ -97,6 +122,9 @@ public class Player : MonoBehaviour
             case PlayerState.CAMERA_TRANSITIONING:
                 UpdateWhileCameraTransitioning();
                 break;
+            case PlayerState.ACTION_KEY_PRESSED:
+                UpdateWhileAction();
+                break;
             default:
                 break;
         }
@@ -109,7 +137,7 @@ public class Player : MonoBehaviour
         CheckForMovementKeyPresses(keyboard);
         SetPlayerMovementSpeedInEachDirection();
         SetPlayerDirectionSprite();
-
+        CheckForActionKeyPresses(keyboard);
         CheckScreenTransitionTrigger();
     }
 
@@ -131,6 +159,52 @@ public class Player : MonoBehaviour
                 break;
             default:
                 break;
+        }
+    }
+
+    void UpdateWhileAction()
+    {
+        
+
+
+    }
+
+    void CheckForActionKeyPresses(Keyboard keyboard)
+    {
+        right_action = keyboard.lKey.isPressed || playerControlsUI.rightActionButtonClicked;
+        left_action = keyboard.kKey.isPressed || playerControlsUI.leftActionButtonClicked;
+
+        if (right_action || left_action)
+        {
+            action_direction = current_direction;
+            action_key_pressed = true;
+            can_accept_input = false;
+            animator.speed = 1f;
+            x_speed = 0;
+            y_speed = 0;
+            player_state = PlayerState.ACTION_KEY_PRESSED;
+            
+            if (right_action)
+            {
+                Debug.Log($"{right_action_sprites[action_direction]}");
+                if (right_equipment == 0)
+                {
+
+                }
+                animator.Play(right_action_sprites[current_direction]);
+                right_action = false;
+            }
+            else if (left_action)
+            {
+                Debug.Log($"{current_direction}");
+                if (left_equipment == 0)
+                {
+
+                }
+                animator.Play(left_action_sprites[action_direction]);
+                left_action = false;
+            }
+
         }
     }
 
@@ -175,6 +249,11 @@ public class Player : MonoBehaviour
         animator.Play(sprites[current_direction]);
     }
 
+    void SetPlayerActionSprite(int actionDirection)
+    {
+
+    }
+
     void SetPlayerMovementSpeedInEachDirection()
     {
         float x = (right_key ? 1 : 0) - (left_key ? 1 : 0);
@@ -215,7 +294,6 @@ public class Player : MonoBehaviour
             && x + spriteW / 3f > viewRight
             && Mathf.Abs(viewRight - worldMaxX) > eps)
         {
-            Debug.Log("Going RIGHT");
             screenTransitionTargetX = viewRight + viewW - (camera.orthographicSize * camera.aspect);
             BeginTransition(RIGHT, screenTransitionTargetX);
         }
@@ -223,7 +301,6 @@ public class Player : MonoBehaviour
                  && x - spriteW / 3f < viewLeft
                  && Mathf.Abs(viewLeft - worldMinX) > eps)
         {
-            Debug.Log("Going LEFT");
             screenTransitionTargetX = viewLeft - viewW + (camera.orthographicSize * camera.aspect);
             BeginTransition(LEFT, screenTransitionTargetX);
         }
@@ -231,7 +308,6 @@ public class Player : MonoBehaviour
                  && y <= viewBottom
                  && Mathf.Abs(viewBottom - worldMinY) > eps)
         {
-            Debug.Log("Going DOWN");
             screenTransitionTargetY = viewBottom - camera.orthographicSize;
             BeginTransition(DOWN, screenTransitionTargetY);
         }
@@ -239,21 +315,19 @@ public class Player : MonoBehaviour
                  && y + spriteH / 2f > viewTop
                  && Mathf.Abs(viewTop - worldMaxY) > eps)
         {
-            Debug.Log("Going UPPPPP");
             screenTransitionTargetY = viewTop + camera.orthographicSize;
-            Debug.Log($"THIS THIS THIS screenTransitionTargetY: {screenTransitionTargetY}");
             BeginTransition(UP, screenTransitionTargetY);
         }
     }
 
     void BeginTransition(int transitionDirection, float targetScreenPosition)
     {
-        Debug.Log($"transitionDirection value: {transitionDirection}");
         transition_direction = transitionDirection;
         player_state = PlayerState.CAMERA_TRANSITIONING;
         animator.speed = 0;
+        x_speed = 0;
+        y_speed = 0;
         OnScreenTransitioning?.Invoke(transition_direction, targetScreenPosition);
-        Debug.Log($"player_state is now: {player_state}");
     }
 
     void FinishTransition()
@@ -264,5 +338,15 @@ public class Player : MonoBehaviour
         Debug.Log($"player_state is now: {player_state}");
     }
 
+    void FinishAction()
+    {
+        current_direction = action_direction;
+        right_key = false;
+        up_key = false;
+        left_key = false;
+        down_key = false;
+        player_state = PlayerState.FREE;
+        Debug.Log("ACTION FINISHED!!!!!");
+    }
 
 }

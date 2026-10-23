@@ -22,6 +22,17 @@
 		transition. Player should only auto move in the direction of the camera motion.
 
 
+10/22/26:
+	
+	TODO:
+		Player can now press left and right action keys and will take action in whatever direction 
+		the player is currently facing. 
+			* Need to add a timer to limit action spamming action key presses, for left and right
+			* Check player state transitions to make sure player cannot get stuck in ACTION state
+			* Make sure not to read input from movement and action at the same time
+				- Player can get stuck in movement animation and not be able to acutally move around
+
+
 
 
 
