@@ -39,6 +39,8 @@ public class Player : MonoBehaviour
     private int transition_direction;
     private float screenTransitionTargetX, screenTransitionTargetY;
 
+    private float action_key_cooldown_duration = 0.5f;
+    private float action_key_cooldown_timer = 0f;
     private bool can_accept_input = true;
     private bool action_key_pressed = false;
     private int current_direction = DOWN;
@@ -128,6 +130,12 @@ public class Player : MonoBehaviour
             default:
                 break;
         }
+
+        // Count down the timer
+        if (action_key_cooldown_timer > 0f)
+        {
+            action_key_cooldown_timer -= Time.deltaTime;
+        }
     }
 
     void UpdateWhileFree()
@@ -171,49 +179,56 @@ public class Player : MonoBehaviour
 
     void CheckForActionKeyPresses(Keyboard keyboard)
     {
-        right_action = keyboard.lKey.isPressed || playerControlsUI.rightActionButtonClicked;
-        left_action = keyboard.kKey.isPressed || playerControlsUI.leftActionButtonClicked;
-
-        if (right_action || left_action)
+        if (action_key_cooldown_timer <= 0f)
         {
-            action_direction = current_direction;
-            action_key_pressed = true;
-            can_accept_input = false;
-            animator.speed = 1f;
-            x_speed = 0;
-            y_speed = 0;
-            player_state = PlayerState.ACTION_KEY_PRESSED;
-            
-            if (right_action)
+            right_action = keyboard.lKey.isPressed || playerControlsUI.rightActionButtonClicked;
+            left_action = keyboard.kKey.isPressed || playerControlsUI.leftActionButtonClicked;
+
+            if (right_action || left_action)
             {
-                Debug.Log($"{right_action_sprites[action_direction]}");
-                if (right_equipment == 0)
+                action_key_cooldown_timer = action_key_cooldown_duration;
+                action_direction = current_direction;
+                action_key_pressed = true;
+                can_accept_input = false;
+                animator.speed = 1f;
+                x_speed = 0;
+                y_speed = 0;
+                player_state = PlayerState.ACTION_KEY_PRESSED;
+
+                if (right_action)
                 {
+                    Debug.Log($"{right_action_sprites[action_direction]}");
+                    if (right_equipment == 0)
+                    {
 
+                    }
+                    animator.Play(right_action_sprites[current_direction]);
+                    right_action = false;
                 }
-                animator.Play(right_action_sprites[current_direction]);
-                right_action = false;
-            }
-            else if (left_action)
-            {
-                Debug.Log($"{current_direction}");
-                if (left_equipment == 0)
+                else if (left_action)
                 {
+                    Debug.Log($"{current_direction}");
+                    if (left_equipment == 0)
+                    {
 
+                    }
+                    animator.Play(left_action_sprites[action_direction]);
+                    left_action = false;
                 }
-                animator.Play(left_action_sprites[action_direction]);
-                left_action = false;
             }
-
         }
     }
 
     void CheckForMovementKeyPresses(Keyboard keyboard)
     {
-        right_key = keyboard.dKey.isPressed || playerControlsUI.rightArrowButtonClicked;
-        up_key = keyboard.wKey.isPressed || playerControlsUI.upArrowButtonClicked;
-        left_key = keyboard.aKey.isPressed || playerControlsUI.leftArrowButtonClicked;
-        down_key = keyboard.sKey.isPressed || playerControlsUI.downArrowButtonClicked;
+        if (can_accept_input == true)
+        {
+            right_key = keyboard.dKey.isPressed || playerControlsUI.rightArrowButtonClicked;
+            up_key = keyboard.wKey.isPressed || playerControlsUI.upArrowButtonClicked;
+            left_key = keyboard.aKey.isPressed || playerControlsUI.leftArrowButtonClicked;
+            down_key = keyboard.sKey.isPressed || playerControlsUI.downArrowButtonClicked;
+        }
+        
     }
 
     void SetPlayerDirectionSprite()
@@ -305,7 +320,7 @@ public class Player : MonoBehaviour
             BeginTransition(LEFT, screenTransitionTargetX);
         }
         else if (down_key
-                 && y <= viewBottom
+                 && y - (spriteH / 2) <= viewBottom
                  && Mathf.Abs(viewBottom - worldMinY) > eps)
         {
             screenTransitionTargetY = viewBottom - camera.orthographicSize;
@@ -341,6 +356,7 @@ public class Player : MonoBehaviour
     void FinishAction()
     {
         current_direction = action_direction;
+        can_accept_input = true;    
         right_key = false;
         up_key = false;
         left_key = false;
