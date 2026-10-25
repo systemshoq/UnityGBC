@@ -1,7 +1,9 @@
 using System;
+using System.Reflection.Metadata;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static Macros;
+using static UnityEditor.Progress;
 
 public class Player : MonoBehaviour
 {
@@ -13,11 +15,13 @@ public class Player : MonoBehaviour
     public Camera camera;
     
     public enum PlayerState { FREE, CAMERA_TRANSITIONING, ACTION_KEY_PRESSED }
-    public event Action <int, float> OnScreenTransitioning;
     [SerializeField] private float movement_speed = 0;
     [SerializeField] private float x_speed = 0;
     [SerializeField] private float y_speed = 0;
     [SerializeField] private CameraManager camera_manager;
+
+    public event Action<int, float> OnScreenTransitioning;
+    public event Action OnItemCollision;
 
     public bool right_key { get; private set; }
     public bool up_key { get; private set; }
@@ -59,6 +63,12 @@ public class Player : MonoBehaviour
     static readonly int attack_down_fist_hash = Animator.StringToHash("attack_down_fist");
 
     public float uiHeight = 16f; // UI_HEIGHT in world units
+
+    private Item[,] inventory_collectibles = new Item[3,5];
+    private int inventory_collectibles_count = 0;
+
+    private Item[,] inventory_equipment = new Item[3,5];
+    private int inventory_equipment_count = 0;
 
 
     void Start()
@@ -140,12 +150,47 @@ public class Player : MonoBehaviour
     void UpdateWhileFree()
     {
         var keyboard = Keyboard.current;
-
-        CheckForMovementKeyPresses(keyboard);
+        CheckForInput(keyboard);
         SetPlayerMovementSpeedInEachDirection();
         SetPlayerDirectionSprite();
-        CheckForActionKeyPresses(keyboard);
         CheckScreenTransitionTrigger();
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.TryGetComponent(out Item item))
+        {
+            OnItemCollision?.Invoke();
+            HandleItemCollision(item);
+        }
+    }
+
+    void HandleItemCollision(Item item)
+    {
+        switch (item.item_type)
+        {
+            case Item.ItemType.COLLECTIBLE:
+                //inventory_collectibles[inventory_collectibles_count] = item;
+                inventory_collectibles_count++;
+
+                bool _itemPlacedInInventory = false;
+                for (int i = 0; i < inventory_collectibles.GetLength(0); i++)
+                {
+                    for (int j = 0; j < inventory_collectibles.GetLength(1); j++)
+                    {
+                        if (inventory_collectibles[i, j] == null && _itemPlacedInInventory == false) 
+                        {
+                            inventory_collectibles[i, j] = item;
+                            inventory_collectibles[i, j].currentMenuLevel = i;
+                            inventory_collectibles[i, j].currentMenuPosition = j;
+                            _itemPlacedInInventory = true;
+                        }
+                    }
+                }
+                break;
+            default:
+                break;
+        }
     }
 
     void UpdateWhileCameraTransitioning()
@@ -176,49 +221,7 @@ public class Player : MonoBehaviour
 
     }
 
-    void CheckForActionKeyPresses(Keyboard keyboard)
-    {
-        if (action_key_cooldown_timer <= 0f)
-        {
-            right_action = keyboard.lKey.isPressed || playerControlsUI.rightActionButtonClicked;
-            left_action = keyboard.kKey.isPressed || playerControlsUI.leftActionButtonClicked;
-
-            if (right_action || left_action)
-            {
-                action_key_cooldown_timer = action_key_cooldown_duration;
-                action_direction = current_direction;
-                action_key_pressed = true;
-                can_accept_input = false;
-                animator.speed = 1f;
-                x_speed = 0;
-                y_speed = 0;
-                player_state = PlayerState.ACTION_KEY_PRESSED;
-
-                if (right_action)
-                {
-                    Debug.Log($"{right_action_sprites[action_direction]}");
-                    if (right_equipment == 0)
-                    {
-
-                    }
-                    animator.Play(right_action_sprites[current_direction]);
-                    right_action = false;
-                }
-                else if (left_action)
-                {
-                    Debug.Log($"{current_direction}");
-                    if (left_equipment == 0)
-                    {
-
-                    }
-                    animator.Play(left_action_sprites[action_direction]);
-                    left_action = false;
-                }
-            }
-        }
-    }
-
-    void CheckForMovementKeyPresses(Keyboard keyboard)
+    void CheckForInput(Keyboard keyboard)
     {
         if (can_accept_input == true)
         {
@@ -226,8 +229,46 @@ public class Player : MonoBehaviour
             up_key = keyboard.wKey.isPressed || playerControlsUI.upArrowButtonClicked;
             left_key = keyboard.aKey.isPressed || playerControlsUI.leftArrowButtonClicked;
             down_key = keyboard.sKey.isPressed || playerControlsUI.downArrowButtonClicked;
+
+            if (action_key_cooldown_timer <= 0f)
+            {
+                right_action = keyboard.lKey.isPressed || playerControlsUI.rightActionButtonClicked;
+                left_action = keyboard.kKey.isPressed || playerControlsUI.leftActionButtonClicked;
+
+                if (right_action || left_action)
+                {
+                    action_key_cooldown_timer = action_key_cooldown_duration;
+                    action_direction = current_direction;
+                    action_key_pressed = true;
+                    can_accept_input = false;
+                    animator.speed = 1f;
+                    x_speed = 0;
+                    y_speed = 0;
+                    player_state = PlayerState.ACTION_KEY_PRESSED;
+
+                    if (right_action)
+                    {
+                        Debug.Log($"{right_action_sprites[action_direction]}");
+                        if (right_equipment == 0)
+                        {
+
+                        }
+                        animator.Play(right_action_sprites[current_direction]);
+                        right_action = false;
+                    }
+                    else if (left_action)
+                    {
+                        Debug.Log($"{current_direction}");
+                        if (left_equipment == 0)
+                        {
+
+                        }
+                        animator.Play(left_action_sprites[action_direction]);
+                        left_action = false;
+                    }
+                }
+            }
         }
-        
     }
 
     void SetPlayerDirectionSprite()
