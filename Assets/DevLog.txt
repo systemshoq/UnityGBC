@@ -44,7 +44,15 @@
 		* Player should only move right, up, left, down, and the middle diagonal between each appropriate direction.
 		The angle measured each frame the press is held down for will dictated which of the predefined directions the player
 		will move.
-		
+
+10/25/26:
+	
+	Implemented item objects. When player collides with them, item is added to player's inventory array
+
+	TODO:
+		* Need to Implement yesterday's TODO
+		* Need to create Inventory screen UI that appears when inventory key is pressed. Game underneath should pause, meaning
+		all moving objects should stop and player state should be changed to 'inventory_screen' or something equivalent
 
 
 
