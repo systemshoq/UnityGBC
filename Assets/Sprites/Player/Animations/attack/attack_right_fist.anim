@@ -80,7 +80,7 @@ AnimationClip:
   - time: 0.16666667
     functionName: FinishAction
     data: 
-    objectReferenceParameter: {fileID: 5214350622674220439, guid: b1fa901b2cd8ac24e8b7e8d101108360, type: 3}
+    objectReferenceParameter: {fileID: 7026727345581520290, guid: cd95a398abcf6ec4eb6c5270ab204c24, type: 3}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0

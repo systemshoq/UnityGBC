@@ -143,6 +143,7 @@ public class Player : MonoBehaviour
         // Count down the timer
         if (action_key_cooldown_timer > 0f)
         {
+            Debug.Log($"Cool down timer on action presses: {action_key_cooldown_timer}");
             action_key_cooldown_timer -= Time.deltaTime;
         }
     }
@@ -150,10 +151,10 @@ public class Player : MonoBehaviour
     void UpdateWhileFree()
     {
         var keyboard = Keyboard.current;
-        CheckForInput(keyboard);
         SetPlayerMovementSpeedInEachDirection();
         SetPlayerDirectionSprite();
         CheckScreenTransitionTrigger();
+        CheckForInput(keyboard);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -217,8 +218,6 @@ public class Player : MonoBehaviour
     void UpdateWhileAction()
     {
         
-
-
     }
 
     void CheckForInput(Keyboard keyboard)
@@ -229,9 +228,10 @@ public class Player : MonoBehaviour
             up_key = keyboard.wKey.isPressed || playerControlsUI.upArrowButtonClicked;
             left_key = keyboard.aKey.isPressed || playerControlsUI.leftArrowButtonClicked;
             down_key = keyboard.sKey.isPressed || playerControlsUI.downArrowButtonClicked;
-
-            if (action_key_cooldown_timer <= 0f)
+        }
+            if (action_key_cooldown_timer <= 0f )
             {
+
                 right_action = keyboard.lKey.isPressed || playerControlsUI.rightActionButtonClicked;
                 left_action = keyboard.kKey.isPressed || playerControlsUI.leftActionButtonClicked;
 
@@ -266,9 +266,10 @@ public class Player : MonoBehaviour
                         animator.Play(left_action_sprites[action_direction]);
                         left_action = false;
                     }
+                
                 }
             }
-        }
+        
     }
 
     void SetPlayerDirectionSprite()
@@ -299,7 +300,7 @@ public class Player : MonoBehaviour
             animator.speed = 0;
         } else
         {
-            animator.speed = 1;
+            animator.speed = 1f;
         }
         animator.Play(sprites[current_direction]);
     }
@@ -390,7 +391,6 @@ public class Player : MonoBehaviour
         player_state = PlayerState.FREE;
         //player.CanAcceptInput = true;
         animator.speed = 1f;
-        Debug.Log($"player_state is now: {player_state}");
     }
 
     void FinishAction()
@@ -402,7 +402,6 @@ public class Player : MonoBehaviour
         left_key = false;
         down_key = false;
         player_state = PlayerState.FREE;
-        Debug.Log("ACTION FINISHED!!!!!");
     }
 
 }
