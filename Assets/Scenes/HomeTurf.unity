@@ -7354,6 +7354,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7742704545511886590, guid: cd95a398abcf6ec4eb6c5270ab204c24, type: 3}
+      propertyPath: joystick
+      value: 
+      objectReference: {fileID: 876054225}
+    - target: {fileID: 7742704545511886590, guid: cd95a398abcf6ec4eb6c5270ab204c24, type: 3}
       propertyPath: camera_manager
       value: 
       objectReference: {fileID: 476968018}
