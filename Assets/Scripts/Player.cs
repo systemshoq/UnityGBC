@@ -2,6 +2,7 @@ using System;
 using System.Reflection.Metadata;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Windows;
 using static Macros;
 using static UnityEditor.Progress;
 
@@ -19,6 +20,8 @@ public class Player : MonoBehaviour
     [SerializeField] private float x_speed = 0;
     [SerializeField] private float y_speed = 0;
     [SerializeField] private CameraManager camera_manager;
+    [SerializeField] private FloatingJoystick joystick;
+    [SerializeField] private bool rotateToMovement = false;
 
     public event Action<int, float> OnScreenTransitioning;
     public event Action OnItemCollision;
@@ -27,6 +30,8 @@ public class Player : MonoBehaviour
     public bool up_key { get; private set; }
     public bool left_key { get; private set; }
     public bool down_key { get; private set; }
+
+    private Vector2 joystick_input;
 
     public bool right_action { get; private set; }
     public bool left_action { get; private set; }
@@ -124,6 +129,7 @@ public class Player : MonoBehaviour
     void FixedUpdate()
     {
         rb.linearVelocity = new Vector2(x_speed, y_speed);
+        rb.linearVelocity = joystick_input * movement_speed;
 
         switch (player_state)
         {
@@ -224,10 +230,23 @@ public class Player : MonoBehaviour
     {
         if (can_accept_input == true)
         {
+            joystick_input = Vector2.zero;
+
+            // 1) On-screen joystick
+            if (joystick != null)
+                joystick_input = joystick.Direction;
+
+            // 2) Gamepad left stick
+            if (joystick_input == Vector2.zero && Gamepad.current != null)
+                joystick_input = Gamepad.current.leftStick.ReadValue();
+
+
+
             right_key = keyboard.dKey.isPressed || playerControlsUI.rightArrowButtonClicked;
             up_key = keyboard.wKey.isPressed || playerControlsUI.upArrowButtonClicked;
             left_key = keyboard.aKey.isPressed || playerControlsUI.leftArrowButtonClicked;
             down_key = keyboard.sKey.isPressed || playerControlsUI.downArrowButtonClicked;
+            //joystick = 
         }
             if (action_key_cooldown_timer <= 0f )
             {
@@ -327,6 +346,7 @@ public class Player : MonoBehaviour
             x_speed = ((right_key ? 1 : 0) - (left_key ? 1 : 0)) * movement_speed;
             y_speed = ((up_key ? 1 : 0) - (down_key ? 1 : 0)) * movement_speed;
         }
+        joystick_input = Vector2.ClampMagnitude(new Vector2(x_speed, y_speed), 1f);
 
     }
 
