@@ -1,10 +1,8 @@
 using System;
-using System.Reflection.Metadata;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Windows;
+using UnityEngine.InputSystem.Controls;
 using static Macros;
-using static UnityEditor.Progress;
 
 public class Player : MonoBehaviour
 {
@@ -14,14 +12,19 @@ public class Player : MonoBehaviour
     public Rigidbody2D rb;
     public SpriteRenderer sr;
     public Camera camera;
-    
+
     public enum PlayerState { FREE, CAMERA_TRANSITIONING, ACTION_KEY_PRESSED }
     [SerializeField] private float movement_speed = 0;
     [SerializeField] private float x_speed = 0;
     [SerializeField] private float y_speed = 0;
     [SerializeField] private CameraManager camera_manager;
+
+    [Header("Joystick / gamepad (behaves like WASD: 8 directions, full speed)")]
     [SerializeField] private FloatingJoystick joystick;
-    [SerializeField] private bool rotateToMovement = false;
+    [Tooltip("How far the stick must be pushed (0-1) before it registers.")]
+    [SerializeField, Range(0.1f, 0.9f)] private float stickThreshold = 0.3f;
+    [Tooltip("Speed multiplier when moving diagonally (your previous value was 0.65).")]
+    [SerializeField] private float diagonal_speed_multiplier = 0.65f;
 
     public event Action<int, float> OnScreenTransitioning;
     public event Action OnItemCollision;
@@ -31,12 +34,10 @@ public class Player : MonoBehaviour
     public bool left_key { get; private set; }
     public bool down_key { get; private set; }
 
-    private Vector2 joystick_input;
-
     public bool right_action { get; private set; }
     public bool left_action { get; private set; }
 
-    private int right_equipment{ get; set; }
+    private int right_equipment { get; set; }
     private int left_equipment { get; set; }
 
     public float worldMinX = 0f, worldMaxX = 40f;
@@ -69,10 +70,10 @@ public class Player : MonoBehaviour
 
     public float uiHeight = 16f; // UI_HEIGHT in world units
 
-    private Item[,] inventory_collectibles = new Item[3,5];
+    private Item[,] inventory_collectibles = new Item[3, 5];
     private int inventory_collectibles_count = 0;
 
-    private Item[,] inventory_equipment = new Item[3,5];
+    private Item[,] inventory_equipment = new Item[3, 5];
     private int inventory_equipment_count = 0;
 
 
@@ -122,15 +123,12 @@ public class Player : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-       // do something when player collides with object, per object's Tag
+        // do something when player collides with object, per object's Tag
     }
 
 
     void FixedUpdate()
     {
-        rb.linearVelocity = new Vector2(x_speed, y_speed);
-        rb.linearVelocity = joystick_input * movement_speed;
-
         switch (player_state)
         {
             case PlayerState.FREE:
@@ -146,6 +144,9 @@ public class Player : MonoBehaviour
                 break;
         }
 
+        // Single place where velocity is applied
+        rb.linearVelocity = new Vector2(x_speed, y_speed);
+
         // Count down the timer
         if (action_key_cooldown_timer > 0f)
         {
@@ -156,7 +157,7 @@ public class Player : MonoBehaviour
 
     void UpdateWhileFree()
     {
-        var keyboard = Keyboard.current;
+        var keyboard = Keyboard.current;   // can be null (e.g. iPhone with no keyboard)
         SetPlayerMovementSpeedInEachDirection();
         SetPlayerDirectionSprite();
         CheckScreenTransitionTrigger();
@@ -185,7 +186,7 @@ public class Player : MonoBehaviour
                 {
                     for (int j = 0; j < inventory_collectibles.GetLength(1); j++)
                     {
-                        if (inventory_collectibles[i, j] == null && _itemPlacedInInventory == false) 
+                        if (inventory_collectibles[i, j] == null && _itemPlacedInInventory == false)
                         {
                             inventory_collectibles[i, j] = item;
                             inventory_collectibles[i, j].currentMenuLevel = i;
@@ -223,72 +224,100 @@ public class Player : MonoBehaviour
 
     void UpdateWhileAction()
     {
-        
+
+    }
+
+    // ---------------------------------------------------------------
+    // Input
+    // ---------------------------------------------------------------
+
+    // Null-safe key check (Keyboard.current or the key itself may be null on mobile)
+    static bool IsDown(KeyControl key) => key != null && key.isPressed;
+
+    // Reads the on-screen joystick (priority) or gamepad left stick and
+    // returns one of 8 directions as ints in {-1, 0, 1}.
+    Vector2Int ReadStickDirection()
+    {
+        Vector2 raw = Vector2.zero;
+
+        // 1) On-screen floating joystick
+        if (joystick != null)
+            raw = joystick.Direction;
+
+        // 2) Gamepad left stick
+        if (raw == Vector2.zero && Gamepad.current != null)
+            raw = Gamepad.current.leftStick.ReadValue();
+
+        return SnapToEightDirections(raw);
+    }
+
+    Vector2Int SnapToEightDirections(Vector2 raw)
+    {
+        if (raw.magnitude < stickThreshold)
+            return Vector2Int.zero;
+
+        // Round the angle to the nearest 45 degrees, then turn it into -1/0/1 per axis
+        float step = Mathf.PI / 4f;
+        float snapped = Mathf.Round(Mathf.Atan2(raw.y, raw.x) / step) * step;
+
+        return new Vector2Int(
+            Mathf.RoundToInt(Mathf.Cos(snapped)),
+            Mathf.RoundToInt(Mathf.Sin(snapped)));
     }
 
     void CheckForInput(Keyboard keyboard)
     {
         if (can_accept_input == true)
         {
-            joystick_input = Vector2.zero;
+            Vector2Int stick = ReadStickDirection();
 
-            // 1) On-screen joystick
-            if (joystick != null)
-                joystick_input = joystick.Direction;
-
-            // 2) Gamepad left stick
-            if (joystick_input == Vector2.zero && Gamepad.current != null)
-                joystick_input = Gamepad.current.leftStick.ReadValue();
-
-
-
-            right_key = keyboard.dKey.isPressed || playerControlsUI.rightArrowButtonClicked;
-            up_key = keyboard.wKey.isPressed || playerControlsUI.upArrowButtonClicked;
-            left_key = keyboard.aKey.isPressed || playerControlsUI.leftArrowButtonClicked;
-            down_key = keyboard.sKey.isPressed || playerControlsUI.downArrowButtonClicked;
-            //joystick = 
+            // Keyboard, on-screen arrow buttons and joystick/gamepad all feed the same flags
+            right_key = IsDown(keyboard?.dKey) || playerControlsUI.rightArrowButtonClicked || stick.x > 0;
+            up_key = IsDown(keyboard?.wKey) || playerControlsUI.upArrowButtonClicked || stick.y > 0;
+            left_key = IsDown(keyboard?.aKey) || playerControlsUI.leftArrowButtonClicked || stick.x < 0;
+            down_key = IsDown(keyboard?.sKey) || playerControlsUI.downArrowButtonClicked || stick.y < 0;
         }
-            if (action_key_cooldown_timer <= 0f )
+        if (action_key_cooldown_timer <= 0f)
+        {
+
+            right_action = IsDown(keyboard?.lKey) || playerControlsUI.rightActionButtonClicked;
+            left_action = IsDown(keyboard?.kKey) || playerControlsUI.leftActionButtonClicked;
+
+            if (right_action || left_action)
             {
+                action_key_cooldown_timer = action_key_cooldown_duration;
+                action_direction = current_direction;
+                action_key_pressed = true;
+                can_accept_input = false;
+                animator.speed = 1f;
+                x_speed = 0;
+                y_speed = 0;
+                player_state = PlayerState.ACTION_KEY_PRESSED;
 
-                right_action = keyboard.lKey.isPressed || playerControlsUI.rightActionButtonClicked;
-                left_action = keyboard.kKey.isPressed || playerControlsUI.leftActionButtonClicked;
-
-                if (right_action || left_action)
+                if (right_action)
                 {
-                    action_key_cooldown_timer = action_key_cooldown_duration;
-                    action_direction = current_direction;
-                    action_key_pressed = true;
-                    can_accept_input = false;
-                    animator.speed = 1f;
-                    x_speed = 0;
-                    y_speed = 0;
-                    player_state = PlayerState.ACTION_KEY_PRESSED;
-
-                    if (right_action)
+                    Debug.Log($"{right_action_sprites[action_direction]}");
+                    if (right_equipment == 0)
                     {
-                        Debug.Log($"{right_action_sprites[action_direction]}");
-                        if (right_equipment == 0)
-                        {
 
-                        }
-                        animator.Play(right_action_sprites[current_direction]);
-                        right_action = false;
                     }
-                    else if (left_action)
-                    {
-                        Debug.Log($"{current_direction}");
-                        if (left_equipment == 0)
-                        {
-
-                        }
-                        animator.Play(left_action_sprites[action_direction]);
-                        left_action = false;
-                    }
-                
+                    animator.Play(right_action_sprites[current_direction]);
+                    right_action = false;
                 }
+                else if (left_action)
+                {
+                    Debug.Log($"{current_direction}");
+                    if (left_equipment == 0)
+                    {
+
+                    }
+                    animator.Play(left_action_sprites[action_direction]);
+                    left_action = false;
+                }
+
             }
-        
+        }
+
     }
 
     void SetPlayerDirectionSprite()
@@ -304,7 +333,8 @@ public class Player : MonoBehaviour
                 else if (down_key) { face = DOWN; }
             }*/
         }
-        if (x_speed == 0) {
+        if (x_speed == 0)
+        {
             if (y_speed > 0) { current_direction = UP; }
             if (y_speed < 0) { current_direction = DOWN; }
             /*
@@ -317,7 +347,8 @@ public class Player : MonoBehaviour
         if (x_speed == 0 && y_speed == 0)
         {
             animator.speed = 0;
-        } else
+        }
+        else
         {
             animator.speed = 1f;
         }
@@ -333,21 +364,13 @@ public class Player : MonoBehaviour
     {
         float x = (right_key ? 1 : 0) - (left_key ? 1 : 0);
         float y = (up_key ? 1 : 0) - (down_key ? 1 : 0);
-        Vector2 dir = new Vector2(x, y);
-        if (dir.sqrMagnitude > 1f) dir.Normalize();
-        x_speed = dir.x * movement_speed;
-        y_speed = dir.y * movement_speed;// diagonally
-        if ((right_key && up_key) || (right_key && down_key) || (left_key && up_key) || (left_key && down_key)) {
-            x_speed = ((right_key ? 1 : 0) - (left_key ? 1 : 0)) * movement_speed * 0.65f;
-            y_speed = ((up_key ? 1 : 0) - (down_key ? 1 : 0)) * movement_speed * 0.65f;
-        // straight left, right, up, or down
-        } else
-        {
-            x_speed = ((right_key ? 1 : 0) - (left_key ? 1 : 0)) * movement_speed;
-            y_speed = ((up_key ? 1 : 0) - (down_key ? 1 : 0)) * movement_speed;
-        }
-        joystick_input = Vector2.ClampMagnitude(new Vector2(x_speed, y_speed), 1f);
 
+        // Diagonal movement is scaled down so it isn't faster than straight movement
+        bool diagonal = x != 0 && y != 0;
+        float speed = diagonal ? movement_speed * diagonal_speed_multiplier : movement_speed;
+
+        x_speed = x * speed;
+        y_speed = y * speed;
     }
 
     void CheckScreenTransitionTrigger()
@@ -416,7 +439,7 @@ public class Player : MonoBehaviour
     void FinishAction()
     {
         current_direction = action_direction;
-        can_accept_input = true;    
+        can_accept_input = true;
         right_key = false;
         up_key = false;
         left_key = false;
@@ -425,3 +448,4 @@ public class Player : MonoBehaviour
     }
 
 }
+
