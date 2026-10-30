@@ -55,7 +55,18 @@
 		all moving objects should stop and player state should be changed to 'inventory_screen' or something equivalent
 
 
+10/29/26:
 
+	Added inventory screen that acitvates upon pressing key or by tapping/touching/clicking the InGameUI banner on top. 
+
+	TODO:
+		* Inventory screen needs to reflect anything in inventory. Need to be able to use controls to select an item and 
+		read it's description, and a follow up button or press to do something with it. Maybe dragging it or maybe just
+		tapping from a few options of what can be done with it. Also potentially work in different inventory pages
+		like for equipment, collectibles, and a thire page (similar to Oracle of Ages and Seasons inventory menu)
+		* Need to rework the dynamic sizing of the inGameUI element (and all other Canvas UI elements for that metter)
+		* UI Banner on top needs to always only take up the 1 tile size (1/9th of the total view height)
+		
 
 
 
