@@ -7,13 +7,16 @@ using static Macros;
 public class Player : MonoBehaviour
 {
     public StartGameUI startGameUI;
+    public InGameUI inGameUI;
     public PlayerControlsUI playerControlsUI;
     public Animator animator;
     public Rigidbody2D rb;
     public SpriteRenderer sr;
     public Camera camera;
+    public Keyboard keyboard;
 
-    public enum PlayerState { FREE, CAMERA_TRANSITIONING, ACTION_KEY_PRESSED }
+    public enum PlayerState { FREE, CAMERA_TRANSITIONING, ACTION_KEY_PRESSED, INVENTORY }
+    private int init_direction_held;
     [SerializeField] private float movement_speed = 0;
     [SerializeField] private float x_speed = 0;
     [SerializeField] private float y_speed = 0;
@@ -28,6 +31,10 @@ public class Player : MonoBehaviour
 
     public event Action<int, float> OnScreenTransitioning;
     public event Action OnItemCollision;
+    public event Action OnViewingInventory;
+    public event Action OnClosingInventory;
+
+    public bool inventory_key { get; private set; }
 
     public bool right_key { get; private set; }
     public bool up_key { get; private set; }
@@ -43,7 +50,7 @@ public class Player : MonoBehaviour
     public float worldMinX = 0f, worldMaxX = 40f;
     public float worldMinY = 0f, worldMaxY = 22.5f;
 
-    PlayerState player_state;
+    public PlayerState player_state { get; private set; }
 
     private int transition_direction;
     private float screenTransitionTargetX, screenTransitionTargetY;
@@ -82,12 +89,16 @@ public class Player : MonoBehaviour
         camera = Camera.main;
         camera_manager.OnFinishTransition += FinishTransition;
 
+        keyboard = Keyboard.current;
+
         animator = GetComponent<Animator>();
         sr = GetComponent<SpriteRenderer>();
         rb = GetComponent<Rigidbody2D>();
 
         startGameUI = FindAnyObjectByType<StartGameUI>();
         startGameUI.OnGameStart += EnablePhysics;
+
+        inGameUI = FindAnyObjectByType<InGameUI>();
 
         playerControlsUI = FindAnyObjectByType<PlayerControlsUI>();
 
@@ -140,6 +151,9 @@ public class Player : MonoBehaviour
             case PlayerState.ACTION_KEY_PRESSED:
                 UpdateWhileAction();
                 break;
+            case PlayerState.INVENTORY:
+                UpdateWhileInventory();
+                break;
             default:
                 break;
         }
@@ -157,7 +171,6 @@ public class Player : MonoBehaviour
 
     void UpdateWhileFree()
     {
-        var keyboard = Keyboard.current;   // can be null (e.g. iPhone with no keyboard)
         SetPlayerMovementSpeedInEachDirection();
         SetPlayerDirectionSprite();
         CheckScreenTransitionTrigger();
@@ -222,6 +235,21 @@ public class Player : MonoBehaviour
         }
     }
 
+    void UpdateWhileInventory()
+    {
+        if (action_key_cooldown_timer <= 0f)
+        {
+            inventory_key = IsDown(keyboard?.tabKey);
+            if (inventory_key || inGameUI.clicked)
+            {
+                inventory_key = false;
+                action_key_cooldown_timer = action_key_cooldown_duration;
+                player_state = PlayerState.FREE;
+                OnClosingInventory?.Invoke();
+            }
+        }
+    }
+
     void UpdateWhileAction()
     {
 
@@ -276,6 +304,7 @@ public class Player : MonoBehaviour
             up_key = IsDown(keyboard?.wKey) || playerControlsUI.upArrowButtonClicked || stick.y > 0;
             left_key = IsDown(keyboard?.aKey) || playerControlsUI.leftArrowButtonClicked || stick.x < 0;
             down_key = IsDown(keyboard?.sKey) || playerControlsUI.downArrowButtonClicked || stick.y < 0;
+            inventory_key = IsDown(keyboard?.tabKey) || inGameUI.clicked;
         }
         if (action_key_cooldown_timer <= 0f)
         {
@@ -316,12 +345,25 @@ public class Player : MonoBehaviour
                 }
 
             }
-        }
 
+            if (inventory_key)
+            {
+                player_state = PlayerState.INVENTORY;
+                OnViewingInventory?.Invoke();
+                inventory_key = false;
+                x_speed = 0;
+                y_speed = 0;
+                animator.speed = 0f;
+                action_key_cooldown_timer = action_key_cooldown_duration;
+            }
+        }
+        
+        
     }
 
     void SetPlayerDirectionSprite()
     {
+        
         if (y_speed == 0)
         {
             if (x_speed > 0) { current_direction = RIGHT; }
@@ -332,8 +374,7 @@ public class Player : MonoBehaviour
                 if (up_key) { face = UP; }
                 else if (down_key) { face = DOWN; }
             }*/
-        }
-        if (x_speed == 0)
+        }else if (x_speed == 0)
         {
             if (y_speed > 0) { current_direction = UP; }
             if (y_speed < 0) { current_direction = DOWN; }
@@ -343,6 +384,10 @@ public class Player : MonoBehaviour
                 if (left_key) { face = LEFT; }
                 else if (right_key) { face = RIGHT; }
             }*/
+        } else
+        {
+            if (x_speed > 0) { current_direction = RIGHT; }
+            if (x_speed < 0) { current_direction = LEFT; }
         }
         if (x_speed == 0 && y_speed == 0)
         {
@@ -407,14 +452,14 @@ public class Player : MonoBehaviour
                  && y - (spriteH / 2) <= viewBottom
                  && Mathf.Abs(viewBottom - worldMinY) > eps)
         {
-            screenTransitionTargetY = viewBottom - camera.orthographicSize;
+            screenTransitionTargetY = viewBottom - camera.orthographicSize + (viewH / 9);
             BeginTransition(DOWN, screenTransitionTargetY);
         }
         else if (up_key
-                 && y + spriteH / 2f > viewTop
+                 && y + spriteH / 2f > viewTop - (viewH / 9)
                  && Mathf.Abs(viewTop - worldMaxY) > eps)
         {
-            screenTransitionTargetY = viewTop + camera.orthographicSize;
+            screenTransitionTargetY = viewTop + camera.orthographicSize - (viewH / 9);
             BeginTransition(UP, screenTransitionTargetY);
         }
     }
