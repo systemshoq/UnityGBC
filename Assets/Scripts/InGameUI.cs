@@ -20,6 +20,8 @@ public class InGameUI : MonoBehaviour
         player = FindAnyObjectByType<Player>();
         player.OnViewingInventory += HandleViewingInventory;
         player.OnClosingInventory += HandleClosingInventory;
+
+        
     }
 
 

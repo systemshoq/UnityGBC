@@ -240,7 +240,7 @@ public class Player : MonoBehaviour
         if (action_key_cooldown_timer <= 0f)
         {
             inventory_key = IsDown(keyboard?.tabKey);
-            if (inventory_key || inGameUI.clicked)
+            if (inventory_key || inGameUI.clicked   )
             {
                 inventory_key = false;
                 action_key_cooldown_timer = action_key_cooldown_duration;

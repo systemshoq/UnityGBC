@@ -42,7 +42,7 @@ public class CameraManager : MonoBehaviour
         camera = Camera.main;
         player.OnScreenTransitioning += SetCameraStateToTransitioning;
         //EnsureBarsCamera();
-       // Apply();
+        //Apply();
     }
 
     void OnDisable()

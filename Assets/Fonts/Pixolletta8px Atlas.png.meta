@@ -1,0 +1,1588 @@
+fileFormatVersion: 2
+guid: bd3885bc034ead04b8a24e4281604507
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2429029188302165291
+    second: Pixolletta8px Atlas_0
+  - first:
+      213: -8513521077213269314
+    second: Pixolletta8px Atlas_1
+  - first:
+      213: -6358463289505881202
+    second: Pixolletta8px Atlas_2
+  - first:
+      213: -6387090374847240140
+    second: Pixolletta8px Atlas_3
+  - first:
+      213: -3046186180042457722
+    second: Pixolletta8px Atlas_4
+  - first:
+      213: -5880187549791307182
+    second: Pixolletta8px Atlas_5
+  - first:
+      213: 8376791857946020985
+    second: Pixolletta8px Atlas_6
+  - first:
+      213: 4262018206982512248
+    second: Pixolletta8px Atlas_7
+  - first:
+      213: -965934245403918009
+    second: Pixolletta8px Atlas_8
+  - first:
+      213: 4595842162576699457
+    second: Pixolletta8px Atlas_9
+  - first:
+      213: 178116535849227934
+    second: Pixolletta8px Atlas_10
+  - first:
+      213: 860693399340792706
+    second: Pixolletta8px Atlas_11
+  - first:
+      213: -6621401534461062345
+    second: Pixolletta8px Atlas_12
+  - first:
+      213: -2072829019658400550
+    second: Pixolletta8px Atlas_13
+  - first:
+      213: 4876890068637326738
+    second: Pixolletta8px Atlas_14
+  - first:
+      213: -9139627179572803392
+    second: Pixolletta8px Atlas_15
+  - first:
+      213: -4555179160006627798
+    second: Pixolletta8px Atlas_16
+  - first:
+      213: 3283077327714996732
+    second: Pixolletta8px Atlas_17
+  - first:
+      213: 577454449245517698
+    second: Pixolletta8px Atlas_18
+  - first:
+      213: 6884651882681375828
+    second: Pixolletta8px Atlas_19
+  - first:
+      213: 6310641730195396676
+    second: Pixolletta8px Atlas_20
+  - first:
+      213: -546044088405859791
+    second: Pixolletta8px Atlas_21
+  - first:
+      213: -1968554348778802558
+    second: Pixolletta8px Atlas_22
+  - first:
+      213: 8687717057210873775
+    second: Pixolletta8px Atlas_23
+  - first:
+      213: -5650149537481193235
+    second: Pixolletta8px Atlas_24
+  - first:
+      213: -3030986500171945373
+    second: Pixolletta8px Atlas_25
+  - first:
+      213: -2754508849177074473
+    second: Pixolletta8px Atlas_26
+  - first:
+      213: 797744708990381449
+    second: Pixolletta8px Atlas_27
+  - first:
+      213: 699371401816701872
+    second: Pixolletta8px Atlas_28
+  - first:
+      213: -7713345079710739434
+    second: Pixolletta8px Atlas_29
+  - first:
+      213: 6075917912200161071
+    second: Pixolletta8px Atlas_30
+  - first:
+      213: 8762618294345513741
+    second: Pixolletta8px Atlas_31
+  - first:
+      213: 837944820093478647
+    second: Pixolletta8px Atlas_32
+  - first:
+      213: -5053434299058566522
+    second: Pixolletta8px Atlas_33
+  - first:
+      213: -4740759010953366810
+    second: Pixolletta8px Atlas_34
+  - first:
+      213: -4471880280961527851
+    second: Pixolletta8px Atlas_35
+  - first:
+      213: -5266408598923526059
+    second: Pixolletta8px Atlas_36
+  - first:
+      213: 2501171315715627836
+    second: Pixolletta8px Atlas_37
+  - first:
+      213: -321161717738240155
+    second: Pixolletta8px Atlas_38
+  - first:
+      213: 1315010715729546465
+    second: Pixolletta8px Atlas_39
+  - first:
+      213: -5346102166658942639
+    second: Pixolletta8px Atlas_40
+  - first:
+      213: 5706318681670060974
+    second: Pixolletta8px Atlas_41
+  - first:
+      213: 191295542376918733
+    second: Pixolletta8px Atlas_42
+  - first:
+      213: -3665290326318264228
+    second: Pixolletta8px Atlas_43
+  - first:
+      213: -1379074319540350225
+    second: Pixolletta8px Atlas_44
+  - first:
+      213: 6161296363161561538
+    second: Pixolletta8px Atlas_45
+  - first:
+      213: 2657137516454035063
+    second: Pixolletta8px Atlas_46
+  - first:
+      213: -3146602575509087128
+    second: Pixolletta8px Atlas_47
+  - first:
+      213: 1850532346641926588
+    second: Pixolletta8px Atlas_48
+  - first:
+      213: -8437834671048072876
+    second: Pixolletta8px Atlas_49
+  - first:
+      213: -7134944292812513455
+    second: Pixolletta8px Atlas_50
+  - first:
+      213: 2838799173921562484
+    second: Pixolletta8px Atlas_51
+  - first:
+      213: -8170409260829295713
+    second: Pixolletta8px Atlas_52
+  - first:
+      213: -6806960809283884559
+    second: Pixolletta8px Atlas_53
+  - first:
+      213: -3520166200886324095
+    second: Pixolletta8px Atlas_54
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 116
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b255ecd5d25a5b120800000000000000
+      internalID: 2429029188302165291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 108
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb2f6e4dfa5e9d980800000000000000
+      internalID: -8513521077213269314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_2
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 116
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e83e3a7a35332c7a0800000000000000
+      internalID: -6358463289505881202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_3
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 108
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 438e9e2f42f7c57a0800000000000000
+      internalID: -6387090374847240140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_4
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 104
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68d7dd20fc5c9b5d0800000000000000
+      internalID: -3046186180042457722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 100
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25ab30af390656ea0800000000000000
+      internalID: -5880187549791307182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_6
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 100
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97cc14a00d7504470800000000000000
+      internalID: 8376791857946020985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_7
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 107
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87e90756afab52b30800000000000000
+      internalID: 4262018206982512248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_8
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 106
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 741805aebef4892f0800000000000000
+      internalID: -965934245403918009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 83
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 140b528d816b7cf30800000000000000
+      internalID: 4595842162576699457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_10
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 90
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e969aefab0cc87200800000000000000
+      internalID: 178116535849227934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_11
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 98
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28b3b38261cc1fb00800000000000000
+      internalID: 860693399340792706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_12
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 90
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 733d837d26e0c14a0800000000000000
+      internalID: -6621401534461062345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_13
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 98
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adcc32b2df4db33e0800000000000000
+      internalID: -2072829019658400550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_14
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 96
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29d12c5bda13ea340800000000000000
+      internalID: 4876890068637326738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_15
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 93
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c8ce060185892180800000000000000
+      internalID: -9139627179572803392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_16
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 82
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2eea8730b0c8c0c0800000000000000
+      internalID: -4555179160006627798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_17
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 82
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf157906f65df8d20800000000000000
+      internalID: 3283077327714996732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_18
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 80
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2877f3913c7830800800000000000000
+      internalID: 577454449245517698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_19
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 88
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45c927d29623b8f50800000000000000
+      internalID: 6884651882681375828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_20
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 86
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4489d09e737e39750800000000000000
+      internalID: 6310641730195396676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 56
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 132edde6bcf0c68f0800000000000000
+      internalID: -546044088405859791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_22
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 72
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2823df7ef3a4ea4e0800000000000000
+      internalID: -1968554348778802558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_23
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 72
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa7f72052a8f09870800000000000000
+      internalID: 8687717057210873775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_24
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 79
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de888927ee2a691b0800000000000000
+      internalID: -5650149537481193235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_25
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 64
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36a2f3246d5cfe5d0800000000000000
+      internalID: -3030986500171945373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_26
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 65
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d46122bbc406c9d0800000000000000
+      internalID: -2754508849177074473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_27
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 58
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98da1d01698221b00800000000000000
+      internalID: 797744708990381449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_28
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 59
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bbf953a59aa4b900800000000000000
+      internalID: 699371401816701872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_29
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 47
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61495dd5481b4f490800000000000000
+      internalID: -7713345079710739434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_30
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 56
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f27af19462ff15450800000000000000
+      internalID: 6075917912200161071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_31
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 45
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0bbdc099e21b9970800000000000000
+      internalID: 8762618294345513741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_32
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 56
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f6ec0fcf5af0ab00800000000000000
+      internalID: 837944820093478647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_33
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 43
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68ac6dc77489ed9b0800000000000000
+      internalID: -5053434299058566522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_34
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 42
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e274621cc0753eb0800000000000000
+      internalID: -4740759010953366810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 38
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dfc637d390b0f1c0800000000000000
+      internalID: -4471880280961527851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_36
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 35
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 550c91b2845f9e6b0800000000000000
+      internalID: -5266408598923526059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_37
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 27
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3b50a35f02f5b220800000000000000
+      internalID: 2501171315715627836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_38
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 42
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56702ca8e110b8bf0800000000000000
+      internalID: -321161717738240155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_39
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 29
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ec44ea574bdf3210800000000000000
+      internalID: 1315010715729546465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_40
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 29
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 159f85f7764dec5b0800000000000000
+      internalID: -5346102166658942639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_41
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 27
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eab8e1c8b9ae03f40800000000000000
+      internalID: 5706318681670060974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_42
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 8
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dceed72484e97a200800000000000000
+      internalID: 191295542376918733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_43
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 20
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c50df152ed5422dc0800000000000000
+      internalID: -3665290326318264228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_44
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 19
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe21fe8863b8cdce0800000000000000
+      internalID: -1379074319540350225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_45
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 21
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c9a62af562518550800000000000000
+      internalID: 6161296363161561538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_46
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1
+        width: 6
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77e3b9b3e7c00e420800000000000000
+      internalID: 2657137516454035063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_47
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 10
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86c937501a50554d0800000000000000
+      internalID: -3146602575509087128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_48
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 8
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb946fe5d596ea910800000000000000
+      internalID: 1850532346641926588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_49
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 8
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45164be721ac6ea80800000000000000
+      internalID: -8437834671048072876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_50
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 8
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15f95bed7f59bfc90800000000000000
+      internalID: -7134944292812513455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_51
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 0
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47f544edec0756720800000000000000
+      internalID: 2838799173921562484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_52
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 0
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9b35b2e010ec9e80800000000000000
+      internalID: -8170409260829295713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_53
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 0
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f9e0a27531d881a0800000000000000
+      internalID: -6806960809283884559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixolletta8px Atlas_54
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 0
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18495ddad7bd52fc0800000000000000
+      internalID: -3520166200886324095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Pixolletta8px Atlas_0: 2429029188302165291
+      Pixolletta8px Atlas_1: -8513521077213269314
+      Pixolletta8px Atlas_10: 178116535849227934
+      Pixolletta8px Atlas_11: 860693399340792706
+      Pixolletta8px Atlas_12: -6621401534461062345
+      Pixolletta8px Atlas_13: -2072829019658400550
+      Pixolletta8px Atlas_14: 4876890068637326738
+      Pixolletta8px Atlas_15: -9139627179572803392
+      Pixolletta8px Atlas_16: -4555179160006627798
+      Pixolletta8px Atlas_17: 3283077327714996732
+      Pixolletta8px Atlas_18: 577454449245517698
+      Pixolletta8px Atlas_19: 6884651882681375828
+      Pixolletta8px Atlas_2: -6358463289505881202
+      Pixolletta8px Atlas_20: 6310641730195396676
+      Pixolletta8px Atlas_21: -546044088405859791
+      Pixolletta8px Atlas_22: -1968554348778802558
+      Pixolletta8px Atlas_23: 8687717057210873775
+      Pixolletta8px Atlas_24: -5650149537481193235
+      Pixolletta8px Atlas_25: -3030986500171945373
+      Pixolletta8px Atlas_26: -2754508849177074473
+      Pixolletta8px Atlas_27: 797744708990381449
+      Pixolletta8px Atlas_28: 699371401816701872
+      Pixolletta8px Atlas_29: -7713345079710739434
+      Pixolletta8px Atlas_3: -6387090374847240140
+      Pixolletta8px Atlas_30: 6075917912200161071
+      Pixolletta8px Atlas_31: 8762618294345513741
+      Pixolletta8px Atlas_32: 837944820093478647
+      Pixolletta8px Atlas_33: -5053434299058566522
+      Pixolletta8px Atlas_34: -4740759010953366810
+      Pixolletta8px Atlas_35: -4471880280961527851
+      Pixolletta8px Atlas_36: -5266408598923526059
+      Pixolletta8px Atlas_37: 2501171315715627836
+      Pixolletta8px Atlas_38: -321161717738240155
+      Pixolletta8px Atlas_39: 1315010715729546465
+      Pixolletta8px Atlas_4: -3046186180042457722
+      Pixolletta8px Atlas_40: -5346102166658942639
+      Pixolletta8px Atlas_41: 5706318681670060974
+      Pixolletta8px Atlas_42: 191295542376918733
+      Pixolletta8px Atlas_43: -3665290326318264228
+      Pixolletta8px Atlas_44: -1379074319540350225
+      Pixolletta8px Atlas_45: 6161296363161561538
+      Pixolletta8px Atlas_46: 2657137516454035063
+      Pixolletta8px Atlas_47: -3146602575509087128
+      Pixolletta8px Atlas_48: 1850532346641926588
+      Pixolletta8px Atlas_49: -8437834671048072876
+      Pixolletta8px Atlas_5: -5880187549791307182
+      Pixolletta8px Atlas_50: -7134944292812513455
+      Pixolletta8px Atlas_51: 2838799173921562484
+      Pixolletta8px Atlas_52: -8170409260829295713
+      Pixolletta8px Atlas_53: -6806960809283884559
+      Pixolletta8px Atlas_54: -3520166200886324095
+      Pixolletta8px Atlas_6: 8376791857946020985
+      Pixolletta8px Atlas_7: 4262018206982512248
+      Pixolletta8px Atlas_8: -965934245403918009
+      Pixolletta8px Atlas_9: 4595842162576699457
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
