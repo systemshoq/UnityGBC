@@ -65,7 +65,7 @@ public class CameraManager : MonoBehaviour
         }
 
        //if (Screen.width != lastWidth || Screen.height != lastHeight)
-        //    Apply();
+            //Apply();
 
     }
 
