@@ -66,6 +66,25 @@
 		like for equipment, collectibles, and a thire page (similar to Oracle of Ages and Seasons inventory menu)
 		* Need to rework the dynamic sizing of the inGameUI element (and all other Canvas UI elements for that metter)
 		* UI Banner on top needs to always only take up the 1 tile size (1/9th of the total view height)
+
+
+11/04/2026:
+	
+	Inventory now displays the sprites for each item in player inventory.
+
+	TODO:
+		* Need to display description of items upon tapping/selecting them. 
+		* Need to implement a way of equiping items. Drag and drop, or maybe an 
+		option that becomes available to equip to a slot once the item is tapped/selected.
+		* Add other place holder items to test.
+		*** Potentially, maybe can equip even collectibles or "key items" that can be used upon 
+			equiping to a slot
+		*** In this case, need to make player animations for when using action key with an item.
+			For now, could be simple attack and then the sprite for the equipped item displays at end 
+			of player action animation in the direction of action.
+
+		***** Need to start considering dialog/text display when interacting with NPC or Sign.
+		***** This entails NPC implementation / dialogue box and dialogue data storage/access
 		
 
 
