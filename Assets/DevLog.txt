@@ -72,7 +72,7 @@
 	
 	Inventory now displays the sprites for each item in player inventory.
 
-	TODO:
+	TODO: (MUSIC MUSIC MUSIC MUSIC)
 		* Need to display description of items upon tapping/selecting them. 
 		* Need to implement a way of equiping items. Drag and drop, or maybe an 
 		option that becomes available to equip to a slot once the item is tapped/selected.
@@ -85,6 +85,8 @@
 
 		***** Need to start considering dialog/text display when interacting with NPC or Sign.
 		***** This entails NPC implementation / dialogue box and dialogue data storage/access
+
+		****** MUSIC
 		
 
 
