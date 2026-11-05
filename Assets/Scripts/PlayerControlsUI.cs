@@ -24,6 +24,10 @@ public class PlayerControlsUI : MonoBehaviour
 
     public event Action OnPlayerFreeControl;
 
+    void Start()
+    {
+    }
+
     private void Update()
     {
         rightArrowButtonClicked = rightArrowButton.IsPressed();

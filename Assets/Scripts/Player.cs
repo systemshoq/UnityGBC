@@ -15,7 +15,7 @@ public class Player : MonoBehaviour
     public Camera camera;
     public Keyboard keyboard;
 
-    public enum PlayerState { FREE, CAMERA_TRANSITIONING, ACTION_KEY_PRESSED, INVENTORY }
+    public enum PlayerState { FREE, CAMERA_TRANSITIONING, ACTION_KEY_PRESSED, INVENTORY, INACTIVE}
     private int init_direction_held;
     [SerializeField] private float movement_speed = 0;
     [SerializeField] private float x_speed = 0;
@@ -77,11 +77,9 @@ public class Player : MonoBehaviour
 
     public float uiHeight = 16f; // UI_HEIGHT in world units
 
-    private Item[,] inventory_collectibles = new Item[3, 5];
-    private int inventory_collectibles_count = 0;
+    public Item[,] inventory { get; private set; }
+    public int inventory_count {get; private set;}
 
-    private Item[,] inventory_equipment = new Item[3, 5];
-    private int inventory_equipment_count = 0;
 
 
     void Start()
@@ -102,7 +100,8 @@ public class Player : MonoBehaviour
 
         playerControlsUI = FindAnyObjectByType<PlayerControlsUI>();
 
-        player_state = PlayerState.FREE;
+        player_state = PlayerState.INACTIVE;
+        animator.speed = 0;
         rb.gravityScale = 0f;
         rb.freezeRotation = true;
 
@@ -124,6 +123,9 @@ public class Player : MonoBehaviour
 
         right_equipment = 0;
         left_equipment = 0;
+
+        inventory = new Item[3, 5];
+        inventory_count = 0;
     }
 
     void EnablePhysics()
@@ -137,6 +139,11 @@ public class Player : MonoBehaviour
         // do something when player collides with object, per object's Tag
     }
 
+
+    public void SetPlayerState(PlayerState state)
+    {
+        player_state = state;
+    }
 
     void FixedUpdate()
     {
@@ -164,7 +171,6 @@ public class Player : MonoBehaviour
         // Count down the timer
         if (action_key_cooldown_timer > 0f)
         {
-            Debug.Log($"Cool down timer on action presses: {action_key_cooldown_timer}");
             action_key_cooldown_timer -= Time.deltaTime;
         }
     }
@@ -179,31 +185,27 @@ public class Player : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.TryGetComponent(out Item item))
-        {
-            OnItemCollision?.Invoke();
-            HandleItemCollision(item);
-        }
+        // player checking for their own collision
     }
 
-    void HandleItemCollision(Item item)
+    public void HandleItemCollision(Item item)
     {
         switch (item.item_type)
         {
             case Item.ItemType.COLLECTIBLE:
-                //inventory_collectibles[inventory_collectibles_count] = item;
-                inventory_collectibles_count++;
+                //inventory[inventory_count] = item;
+                inventory_count++;
 
                 bool _itemPlacedInInventory = false;
-                for (int i = 0; i < inventory_collectibles.GetLength(0); i++)
+                for (int i = 0; i < inventory.GetLength(0); i++)
                 {
-                    for (int j = 0; j < inventory_collectibles.GetLength(1); j++)
+                    for (int j = 0; j < inventory.GetLength(1); j++)
                     {
-                        if (inventory_collectibles[i, j] == null && _itemPlacedInInventory == false)
+                        if (inventory[i, j] == null && _itemPlacedInInventory == false)
                         {
-                            inventory_collectibles[i, j] = item;
-                            inventory_collectibles[i, j].currentMenuLevel = i;
-                            inventory_collectibles[i, j].currentMenuPosition = j;
+                            inventory[i, j] = item;
+                            inventory[i, j].currentMenuLevel = i;
+                            inventory[i, j].currentMenuPosition = j;
                             _itemPlacedInInventory = true;
                         }
                     }
@@ -245,9 +247,12 @@ public class Player : MonoBehaviour
                 inventory_key = false;
                 action_key_cooldown_timer = action_key_cooldown_duration;
                 player_state = PlayerState.FREE;
+                playerControlsUI.gameObject.SetActive(true);
                 OnClosingInventory?.Invoke();
             }
         }
+
+
     }
 
     void UpdateWhileAction()
@@ -349,6 +354,7 @@ public class Player : MonoBehaviour
             if (inventory_key)
             {
                 player_state = PlayerState.INVENTORY;
+                playerControlsUI.gameObject.SetActive(false);
                 OnViewingInventory?.Invoke();
                 inventory_key = false;
                 x_speed = 0;
