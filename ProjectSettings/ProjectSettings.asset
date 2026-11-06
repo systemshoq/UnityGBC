@@ -382,7 +382,7 @@ PlayerSettings:
       m_Kind: 4
       m_SubKind: App Store
     - m_Textures:
-      - {fileID: 2800000, guid: 05d60b26de012524cb0f1e6122c8c02e, type: 3}
+      - {fileID: 2800000, guid: 16689b47d885fdf448029721f22d0e59, type: 3}
       m_Width: 180
       m_Height: 180
       m_Kind: 0
