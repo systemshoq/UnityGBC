@@ -45,4 +45,53 @@ Maggie, on the other side of the room, immediately takes note of the two. She ca
 Skip looks at Ace, then back at Maggie.
 
 *Skip:
-	Don't know! We brought in the gear! 
+	Don't know! We brought in the gear! See??
+
+Maggie steps back from the wall she is hanging rope on and approaches the two, and steps in front of Ace.
+She studies him for a moment.
+
+*Maggie:
+	Skip, you're pullin' my leg. This is an old A.C.E. unit. Where'd you get this from?
+
+*Skip:
+	He came from the sea!
+
+*Maggie: 
+	Now you're really messin' with me! Bots got no business in the sea.
+	Were you in the Castle Store Rooms again?
+
+*Skip:
+	No! He really--
+
+*Maggie:
+	How'd you even get it turned on?
+
+Suddenly, a wall mounted radar displays a blip, accompanying by quick, but loud and sharp beep. The three turn and face the display. 
+A beat passes, and a second blip and beep. The blip is slightly closer to the center of the radar display now. 
+Maggie is visibly shaken.
+
+*Maggie:
+	Already?? It-- what???? Is this for real?????
+
+Maggie jumps back in forth frantically for a moment, then turns to face the two.
+
+*Maggie:
+	Skip, I ought to swing you from the pulley's for going into the Castle basement again!
+
+*Skip:
+	But I didn--
+
+Maggie:
+	Aht! I ought to, but there isn't any time. Go and get your cloaks on! Get a set for the A.C.E. 
+	Cover it up and don't let it out of your sight! Get going!
+
+Skip and Ace exit the Boathouse
+
+*Skip:
+	We've had ceremonies before, but I know this time is different. The cloaks are hanging in the Tremple. 
+	They've always hung in there. Like they're part of the tree! It must be important, but something feels 
+	wrong about taking them down. 
+
+Skip leads Ace to the Tremple, where they both put on matching, ornate and hooded cloaks. With these on, most of both Ace and Skip's
+features are hidden, except for their height. Skip will follow, and Ace is now free to roam the lower part of the island and interact
+with the rest of the villagers around before the ceremony beginds.
