@@ -1,0 +1,48 @@
+Ace washes up on shore, soon after fishing party returns to the village behind the castle. Skip sits
+at the edge, by the sea wall and near the water, in view, but also out of the way and easily ignored.
+The man in charge of the boat (not in the fishing party) comes down to the shore to collect the
+boat and supplies, and finds Ace on the sand.
+	
+*Village Boatman:
+	(Scoffs!) Pah! What are you doing laying around!
+	You should be up helping prepare the catch!
+
+The Boatman looks over Ace, not recognizing him as one of the boys in the village. There were too many
+to keep track of.
+
+*Village Boatman:
+	Are you (Name)'s kid?
+	...
+	Alright, take your vow of silence and the rest of this gear to the boathouse.
+	There's lots of work to be done!
+
+The Boatman spots Skip and siezes the opportunity.
+
+*Village Boatman:
+	Skip! Enough seahorsing around! You two go to the Boathouse and help Maggie!
+
+Skip does not recognize Ace at all, not even a bit. But that doesn't stop him from jumping up at the 
+opportuniy to carry out his newly received orders. Today was a big day, and he had hoped
+he would be asked to help prepare.
+
+*Skip:
+	Follow me!
+
+Skip hurries towards the Boathouse, Ace following closely behind. The two pass the rest of the villagers, all
+toiling away, working diligently to each prepare their part in some great festivity. Some preparations 
+are recognizable as party-related, others not as much. Some even completely foreign looking
+to any outsider in relation to this village. Different groups working
+together on different things. A few people (notably the other kids) take notice of Ace as he quickly passes with Skip.
+The two make their way with the gear across the village and onto the docks, where arrive at the Boathouse.
+
+Upon entering, the Boathouse is largely a single platform, with one large opening leading down to a pull away hatch, 
+behind which the ocean waves were accessible. A system of pulleys hangs over the hatch and the opening into the sea.
+Maggie, on the other side of the room, immediately takes note of the two. She calls out Ace's foreign presence.
+
+*Maggie:
+	Who's your friend, Skip?
+
+Skip looks at Ace, then back at Maggie.
+
+*Skip:
+	Don't know! We brought in the gear! 

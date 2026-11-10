@@ -66,7 +66,16 @@
 		like for equipment, collectibles, and a thire page (similar to Oracle of Ages and Seasons inventory menu)
 		* Need to rework the dynamic sizing of the inGameUI element (and all other Canvas UI elements for that metter)
 		* UI Banner on top needs to always only take up the 1 tile size (1/9th of the total view height)
+======================================================================================================================================
 
+
+
+
+
+
+
+
+======================================================================================================================================
 
 11/04/2026:
 	
@@ -91,6 +100,8 @@
 
 
 
+
+	
 
 
 
