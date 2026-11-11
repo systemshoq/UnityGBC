@@ -66,16 +66,6 @@
 		like for equipment, collectibles, and a thire page (similar to Oracle of Ages and Seasons inventory menu)
 		* Need to rework the dynamic sizing of the inGameUI element (and all other Canvas UI elements for that metter)
 		* UI Banner on top needs to always only take up the 1 tile size (1/9th of the total view height)
-======================================================================================================================================
-
-
-
-
-
-
-
-
-======================================================================================================================================
 
 11/04/2026:
 	
@@ -97,7 +87,19 @@
 
 		****** MUSIC
 		
+11/10/2026:
+	
+	Began Implementation of SpeakBlock object. Currently detects Player action press when colliding with SpeakBlock, 
+	checks that Player is facing the SpeakBlock, and then begins process of handling the subsequent actions.
 
+	TODO:
+		* Need to create some sort of TextBox / TextManager object that will display when text needs to be displayed on screen,
+		such as reading a sign, or interacting with an NPC.
+		* See about attaching multiple scripts to game object. Something about MonoBehavior, multiple scripts for one 
+		object might not work. Otherwise, combine associated scripts into the single TextBox / TextManager object
+		* Reference ace.SR implementation of storing and routing text data per situation
+		* Find most straight forward solution for displaying the text as a rolling animation, one letter at a time.
+		May be able to accomplish natively with some setting in Unity, otherwise need to implement ace.SR solution
 
 
 

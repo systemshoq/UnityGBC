@@ -15,7 +15,7 @@ public class Player : MonoBehaviour
     public Camera camera;
     public Keyboard keyboard;
 
-    public enum PlayerState { FREE, CAMERA_TRANSITIONING, ACTION_KEY_PRESSED, INVENTORY, INACTIVE}
+    public enum PlayerState { FREE, CAMERA_TRANSITIONING, ACTION_KEY_PRESSED, INVENTORY, INACTIVE, INTERACTING_WITH_SPEAKBLOCK}
     private int init_direction_held;
     [SerializeField] private float movement_speed = 0;
     [SerializeField] private float x_speed = 0;
@@ -33,6 +33,7 @@ public class Player : MonoBehaviour
     public event Action OnItemCollision;
     public event Action OnViewingInventory;
     public event Action OnClosingInventory;
+    public event Action OnInteractingWithSpeakBlock;
 
     public bool inventory_key { get; private set; }
 
@@ -57,6 +58,8 @@ public class Player : MonoBehaviour
 
     private float action_key_cooldown_duration = 0.5f;
     private float action_key_cooldown_timer = 0f;
+    private bool speakBlock_in_range = false;
+    private bool is_facing_interactive_object = false;
     private bool can_accept_input = true;
     private bool action_key_pressed = false;
     private int current_direction = DOWN;
@@ -134,12 +137,7 @@ public class Player : MonoBehaviour
         Debug.Log("Physics now in motion!");
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
-    {
-        // do something when player collides with object, per object's Tag
-    }
-
-
+   
     public void SetPlayerState(PlayerState state)
     {
         player_state = state;
@@ -161,6 +159,9 @@ public class Player : MonoBehaviour
             case PlayerState.INVENTORY:
                 UpdateWhileInventory();
                 break;
+            case PlayerState.INTERACTING_WITH_SPEAKBLOCK:
+                
+                break;
             default:
                 break;
         }
@@ -175,7 +176,7 @@ public class Player : MonoBehaviour
         }
     }
 
-    void UpdateWhileFree()
+    void UpdateWhileFree()  
     {
         SetPlayerMovementSpeedInEachDirection();
         SetPlayerDirectionSprite();
@@ -183,9 +184,39 @@ public class Player : MonoBehaviour
         CheckForInput(keyboard);
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnCollisionEnter2D(Collision2D collision)
     {
-        // player checking for their own collision
+        if (!collision.gameObject.CompareTag("SpeakBlock")) return;
+        speakBlock_in_range = true;
+        Vector2 dir = gameObject.transform.position - collision.transform.position;
+        if (Mathf.Abs(dir.x) > Mathf.Abs(dir.y))
+        {
+            if (dir.x > 0 && current_direction == LEFT) // player is on the right side 
+            {
+                is_facing_interactive_object = true;
+            }
+            else if (dir.x < 0 && current_direction == RIGHT) // player is on the left side
+            {
+                is_facing_interactive_object = true;
+            }
+        }
+        else
+        {
+            if (dir.y > 0 && current_direction == DOWN) // player is on the top
+            {
+                is_facing_interactive_object = true;
+            }
+            else if (dir.y < 0 && current_direction == UP) // player is on the bottom
+            {
+                is_facing_interactive_object = true;
+            }
+        }
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (!collision.gameObject.CompareTag("SpeakBlock")) return;
+        speakBlock_in_range = false;
     }
 
     public void HandleItemCollision(Item item)
@@ -319,35 +350,47 @@ public class Player : MonoBehaviour
 
             if (right_action || left_action)
             {
-                action_key_cooldown_timer = action_key_cooldown_duration;
-                action_direction = current_direction;
-                action_key_pressed = true;
-                can_accept_input = false;
-                animator.speed = 1f;
-                x_speed = 0;
-                y_speed = 0;
-                player_state = PlayerState.ACTION_KEY_PRESSED;
-
-                if (right_action)
+                if(speakBlock_in_range && is_facing_interactive_object)
                 {
-                    Debug.Log($"{right_action_sprites[action_direction]}");
-                    if (right_equipment == 0)
-                    {
-
-                    }
-                    animator.Play(right_action_sprites[current_direction]);
-                    right_action = false;
-                }
-                else if (left_action)
+                    action_key_pressed = true;
+                    x_speed = 0;
+                    y_speed = 0;
+                    player_state = PlayerState.INTERACTING_WITH_SPEAKBLOCK;
+                    OnInteractingWithSpeakBlock?.Invoke();
+                } else
                 {
-                    Debug.Log($"{current_direction}");
-                    if (left_equipment == 0)
-                    {
+                    action_key_cooldown_timer = action_key_cooldown_duration;
+                    action_direction = current_direction;
+                    action_key_pressed = true;
+                    can_accept_input = false;
+                    animator.speed = 1f;
+                    x_speed = 0;
+                    y_speed = 0;
+                    player_state = PlayerState.ACTION_KEY_PRESSED;
 
+                    if (right_action)
+                    {
+                        Debug.Log($"{right_action_sprites[action_direction]}");
+                        if (right_equipment == 0)
+                        {
+
+                        }
+                        animator.Play(right_action_sprites[current_direction]);
+                        right_action = false;
                     }
-                    animator.Play(left_action_sprites[action_direction]);
-                    left_action = false;
+                    else if (left_action)
+                    {
+                        Debug.Log($"{current_direction}");
+                        if (left_equipment == 0)
+                        {
+
+                        }
+                        animator.Play(left_action_sprites[action_direction]);
+                        left_action = false;
+                    }
                 }
+
+                
 
             }
 

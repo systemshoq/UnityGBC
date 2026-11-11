@@ -88,10 +88,8 @@ Maggie:
 Skip and Ace exit the Boathouse
 
 *Skip:
-	We've had ceremonies before, but I know this time is different. The cloaks are hanging in the Tremple. 
-	They've always hung in there. Like they're part of the tree! It must be important, but something feels 
-	wrong about taking them down. 
+	We've had ceremonies before, but I dont't know...something is different. 
 
-Skip leads Ace to the Tremple, where they both put on matching, ornate and hooded cloaks. With these on, most of both Ace and Skip's
+Skip leads Ace to the Tree Temple, where they both put on matching, ornate and hooded cloaks. With these on, most of both Ace and Skip's
 features are hidden, except for their height. Skip will follow, and Ace is now free to roam the lower part of the island and interact
 with the rest of the villagers around before the ceremony beginds.
