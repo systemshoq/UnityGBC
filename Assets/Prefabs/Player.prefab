@@ -195,6 +195,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   startGameUI: {fileID: 0}
+  inGameUI: {fileID: 0}
   playerControlsUI: {fileID: 0}
   animator: {fileID: 0}
   rb: {fileID: 0}
@@ -204,6 +205,9 @@ MonoBehaviour:
   x_speed: 0
   y_speed: 0
   camera_manager: {fileID: 0}
+  joystick: {fileID: 0}
+  stickThreshold: 0.3
+  diagonal_speed_multiplier: 0.65
   worldMinX: 0
   worldMaxX: 40
   worldMinY: 0

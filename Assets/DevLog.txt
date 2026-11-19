@@ -1,3 +1,4 @@
+
 10/7/26:
 
 	Currently working on player movement. 
@@ -101,7 +102,11 @@
 		* Find most straight forward solution for displaying the text as a rolling animation, one letter at a time.
 		May be able to accomplish natively with some setting in Unity, otherwise need to implement ace.SR solution
 
+11/18/26:
 
+	TODO:
+		* Working on 9 slice of the tile sheet being used for each sprite of the TextBox object that will be created after 
+		interacting with the SpeakBlock object.
 
 	
 
