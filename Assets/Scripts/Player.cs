@@ -14,6 +14,7 @@ public class Player : MonoBehaviour
     public SpriteRenderer sr;
     public Camera camera;
     public Keyboard keyboard;
+    public SpeakBlock speak_block;
 
     public enum PlayerState { FREE, CAMERA_TRANSITIONING, ACTION_KEY_PRESSED, INVENTORY, INACTIVE, INTERACTING_WITH_SPEAKBLOCK}
     private int init_direction_held;
@@ -21,6 +22,7 @@ public class Player : MonoBehaviour
     [SerializeField] private float x_speed = 0;
     [SerializeField] private float y_speed = 0;
     [SerializeField] private CameraManager camera_manager;
+    [SerializeField] private SpeakBlock current_speakBlock;
 
     [Header("Joystick / gamepad (behaves like WASD: 8 directions, full speed)")]
     [SerializeField] private FloatingJoystick joystick;
@@ -187,7 +189,13 @@ public class Player : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (!collision.gameObject.CompareTag("SpeakBlock")) return;
+        if (collision.gameObject.TryGetComponent(out SpeakBlock block))
+        {
+            current_speakBlock = block;
+        }
         speakBlock_in_range = true;
+        current_speakBlock.OnTextBoxCreation += HandleTextBoxCreation;
+        current_speakBlock.OnTextBoxDestruction += HandleTextBoxDestruction;
         Vector2 dir = gameObject.transform.position - collision.transform.position;
         if (Mathf.Abs(dir.x) > Mathf.Abs(dir.y))
         {
@@ -247,6 +255,16 @@ public class Player : MonoBehaviour
         }
     }
 
+    void HandleTextBoxCreation()
+    {
+
+    }
+
+    void HandleTextBoxDestruction()
+    {
+        player_state = PlayerState.FREE;
+    }
+
     void UpdateWhileCameraTransitioning()
     {
         switch (transition_direction)
@@ -291,15 +309,9 @@ public class Player : MonoBehaviour
 
     }
 
-    // ---------------------------------------------------------------
-    // Input
-    // ---------------------------------------------------------------
-
     // Null-safe key check (Keyboard.current or the key itself may be null on mobile)
     static bool IsDown(KeyControl key) => key != null && key.isPressed;
 
-    // Reads the on-screen joystick (priority) or gamepad left stick and
-    // returns one of 8 directions as ints in {-1, 0, 1}.
     Vector2Int ReadStickDirection()
     {
         Vector2 raw = Vector2.zero;

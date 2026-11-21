@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class SpeakBlock : MonoBehaviour
@@ -8,12 +9,18 @@ public class SpeakBlock : MonoBehaviour
     public bool can_interact { get; private set; }
     public bool player_in_range { get; private set; }
 
-    
+    private TextBox current_textBox;
+
+    [SerializeField] private GameObject textBox_prefab;
+
+    public event Action OnTextBoxCreation;
+    public event Action OnTextBoxDestruction;
 
     void Start()
     {
         player = FindAnyObjectByType<Player>();
         player.OnInteractingWithSpeakBlock += HandlePlayerInteraction;
+        current_textBox = null;
     }
 
     void Update()
@@ -36,7 +43,16 @@ public class SpeakBlock : MonoBehaviour
 
     void HandlePlayerInteraction()
     {
-        Debug.Log("Now interacting with SpeakBlock!");
+        // here the TextBox object will be instantiated
+        GameObject textBox_gameObject = Instantiate(textBox_prefab, transform.position, Quaternion.identity);
+        current_textBox = textBox_gameObject.GetComponent<TextBox>();
+        current_textBox.OnTextBoxDestroyed += HandleTextBoxDestruction;
+        OnTextBoxCreation?.Invoke();
+    }
+
+    void HandleTextBoxDestruction()
+    {
+        current_textBox = null;
     }
 
 
