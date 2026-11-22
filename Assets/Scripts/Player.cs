@@ -364,6 +364,7 @@ public class Player : MonoBehaviour
             {
                 if(speakBlock_in_range && is_facing_interactive_object)
                 {
+                    action_key_cooldown_timer = action_key_cooldown_duration;
                     action_key_pressed = true;
                     x_speed = 0;
                     y_speed = 0;

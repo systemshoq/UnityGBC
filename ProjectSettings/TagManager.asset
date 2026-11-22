@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - SpeakBlock
+  - Canvas
   layers:
   - Default
   - TransparentFX

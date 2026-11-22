@@ -1649,7 +1649,7 @@ Camera:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 0.9989595
+    width: 1
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
@@ -14828,6 +14828,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPC
   player: {fileID: 0}
+  canvas: {fileID: 0}
   textBox_prefab: {fileID: 5745820854382093133, guid: c23a48ab1c38b8b4580617701a248345, type: 3}
 --- !u!1 &112708389
 GameObject:
@@ -19402,7 +19403,7 @@ GameObject:
   - component: {fileID: 301872823}
   m_Layer: 5
   m_Name: GameArea
-  m_TagString: Untagged
+  m_TagString: Canvas
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
