@@ -4,6 +4,8 @@ using UnityEngine;
 public class SpeakBlock : MonoBehaviour
 {
     public Player player;
+    public TextBox textBox;
+
     [SerializeField] private GameObject canvas;
 
     public string text_id { get; private set; }
@@ -23,6 +25,7 @@ public class SpeakBlock : MonoBehaviour
         player.OnInteractingWithSpeakBlock += HandlePlayerInteraction;
         current_textBox = null;
         canvas = GameObject.FindWithTag("Canvas");
+        textBox = FindAnyObjectByType<TextBox>();
     }
 
     void Update()
@@ -46,9 +49,8 @@ public class SpeakBlock : MonoBehaviour
     void HandlePlayerInteraction()
     {
         // here the TextBox object will be instantiated
-        GameObject textBox_gameObject = Instantiate(textBox_prefab, canvas.transform);
-        current_textBox = textBox_gameObject.GetComponent<TextBox>();
-        current_textBox.OnTextBoxDestroyed += HandleTextBoxDestruction;
+        //GameObject textBox_gameObject = Instantiate(textBox_prefab, canvas.transform);
+        textBox.Show();
         OnTextBoxCreation?.Invoke();
     }
 

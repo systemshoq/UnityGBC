@@ -108,7 +108,14 @@
 		* Working on 9 slice of the tile sheet being used for each sprite of the TextBox object that will be created after 
 		interacting with the SpeakBlock object.
 
+11/29/26:
+
+	Text Box appears when interacting with Speak Block and disappears when the Text Box is clicked. 
 	
+	TODO:
+		* Needs to appear in higher or lower position depending on what position the player is on screen when 
+		the Text Box needs to appear. Need to handle appropriate text display as well, per speak block. Also needs to 
+		release Player back to FREE state when the Text Box disappears.
 
 
 

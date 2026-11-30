@@ -6,6 +6,7 @@ TagManager:
   tags:
   - SpeakBlock
   - Canvas
+  - TextBox
   layers:
   - Default
   - TransparentFX

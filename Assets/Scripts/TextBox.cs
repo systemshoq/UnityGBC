@@ -5,19 +5,23 @@ using UnityEngine.InputSystem;
 
 public class TextBox : MonoBehaviour
 {
+    /*
     public Player player;
     public StartGameUI startGameUI;
     public InGameUI inGameUI;
     public PlayerControlsUI playerControlsUI;
-    public Animator animator;
+    //public Animator animator;
     public SpriteRenderer sr;
     public Camera camera;
     public Keyboard keyboard;
-    public SpeakBlock associated_speakBlock;
+    
 
-    public event Action OnTextBoxDestroyed;
+    
 
-    [SerializeField] private Button textBox_image_button;
+    public Image image;
+
+    public void Show() { image.enabled = true; }
+    public void Hide() { image.enabled = false; }
 
     private float viewH;
     private float viewW;
@@ -54,12 +58,24 @@ public class TextBox : MonoBehaviour
     bool reached_end_of_page;
     bool displaying_options;
     bool has_been_setup;
-
+    */
     bool interaction = false;
+    
+    public SpeakBlock associated_speakBlock;
+
+    public event Action OnTextBoxDestroyed;
+
+    [SerializeField] private Button textBox_image_button;
+    public Image image;
+    public Button button;
+
+    public void Show() { image.enabled = true; button.interactable = true; }
+    public void Hide() { image.enabled = false; button.interactable = false; }
 
 
     void Awake()
     {
+        /*
         camera = Camera.main;
 
         sr = GetComponent<SpriteRenderer>();
@@ -106,18 +122,24 @@ public class TextBox : MonoBehaviour
         reached_end_of_page = false;
         displaying_options = false;
         has_been_setup = false;
+        */
 
-        
+
+        image = GetComponent<Image>();
+        button = GetComponent<Button>();
+        Hide();
     }
 
     private void Start()
     {
         textBox_image_button.onClick.AddListener(HandleTextBoxInteraction);
+
+        
     }
 
     void Update()
     {
-
+        /*
         if (!has_been_setup)
         {
             has_been_setup = true;
@@ -129,6 +151,7 @@ public class TextBox : MonoBehaviour
                 text_length[p] = text[p]?.Length ?? 0;
                 text_offset_x[p] = 16;
             }
+
         }
 
         // displaying the text, character by character
@@ -184,6 +207,14 @@ public class TextBox : MonoBehaviour
         } else
         {
 
+        }
+        */
+        
+
+        if (interaction)
+        {
+            Debug.Log("SUPPOSED TO CLOSE!!!!!");
+            Hide();
         }
     }
 
