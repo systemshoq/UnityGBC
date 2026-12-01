@@ -1,18 +1,22 @@
 using System;
+using System.Drawing;
+using Unity.VisualScripting;
+using UnityEditor.Rendering;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class TextBox : MonoBehaviour
 {
     /*
-    public Player player;
+    
     public StartGameUI startGameUI;
-    public InGameUI inGameUI;
+    
     public PlayerControlsUI playerControlsUI;
     //public Animator animator;
     public SpriteRenderer sr;
-    public Camera camera;
+    
     public Keyboard keyboard;
     
 
@@ -23,13 +27,7 @@ public class TextBox : MonoBehaviour
     public void Show() { image.enabled = true; }
     public void Hide() { image.enabled = false; }
 
-    private float viewH;
-    private float viewW;
-    private float viewLeft;
-    private float viewRight;
-    private float viewTop;
-    private float viewBottom;
-    public float uiHeight;
+    
     int[] textBox_sprites;
     float textBox_x;
     float textBox_y;
@@ -59,7 +57,23 @@ public class TextBox : MonoBehaviour
     bool displaying_options;
     bool has_been_setup;
     */
-    bool interaction = false;
+    public Camera camera;
+    public Player player;
+    public InGameUI inGameUI;
+
+    private RectTransform rt;
+
+    private float viewH;
+    private float viewW;
+    private float viewLeft;
+    private float viewRight;
+    private float viewTop;
+    private float viewBottom;
+    private string text_id;
+    public float uiHeight;
+
+    bool interaction;
+    bool hidden;
     
     public SpeakBlock associated_speakBlock;
 
@@ -69,29 +83,19 @@ public class TextBox : MonoBehaviour
     public Image image;
     public Button button;
 
-    public void Show() { image.enabled = true; button.interactable = true; }
-    public void Hide() { image.enabled = false; button.interactable = false; }
+    public void Show(String _textID) { hidden = false; image.enabled = true; button.interactable = true; text_id = "Test"; LoadGameText(); }
+    public void Hide() { hidden = true; image.enabled = false; button.interactable = false; text_id = ""; OnTextBoxDestroyed?.Invoke() ; }
 
 
     void Awake()
     {
         /*
-        camera = Camera.main;
+        
 
         sr = GetComponent<SpriteRenderer>();
         
 
-        player = FindAnyObjectByType<Player>();
-        uiHeight = 16f; // UI_HEIGHT in world units
-
-
-
-        viewH = camera.orthographicSize * 2f;
-        viewW = viewH * camera.aspect;
-        viewLeft = camera.transform.position.x - viewW / 2f;
-        viewRight = camera.transform.position.x + viewW / 2f;
-        viewTop = camera.transform.position.y + viewH / 2f;
-        viewBottom = camera.transform.position.y - viewH / 2f;
+        
 
         textBox_x = viewLeft;
         textBox_y = viewTop - 96;
@@ -123,10 +127,23 @@ public class TextBox : MonoBehaviour
         displaying_options = false;
         has_been_setup = false;
         */
+        camera = Camera.main;
+        player = FindAnyObjectByType<Player>();
+        uiHeight = 16f; // UI_HEIGHT in world units
+        rt = GetComponent<RectTransform>();
 
+        viewH = camera.orthographicSize * 2f;
+        viewW = viewH * camera.aspect;
+        viewLeft = camera.transform.position.x - viewW / 2f;
+        viewRight = camera.transform.position.x + viewW / 2f;
+        viewTop = camera.transform.position.y + viewH / 2f;
+        viewBottom = camera.transform.position.y - viewH / 2f;
 
         image = GetComponent<Image>();
         button = GetComponent<Button>();
+
+        text_id = "";
+
         Hide();
     }
 
@@ -198,29 +215,50 @@ public class TextBox : MonoBehaviour
                 draw_char = text_length[page];
             }
         }
-
-        // set height of TextBox based on player's y-location on screen
-        float player_y = player.transform.position.y;
-        if (player_y >= viewTop - uiHeight - (viewH / 2))
-        {
-
-        } else
-        {
-
-        }
         */
-        
-
-        if (interaction)
+        if (!hidden)
         {
-            Debug.Log("SUPPOSED TO CLOSE!!!!!");
-            Hide();
+            // set height of TextBox based on player's y-location on screen
+            float player_y = player.transform.position.y;
+            if (player_y >= viewTop - (viewH / 2))
+            {
+                rt.anchoredPosition = new Vector2(0f, -42f);
+            }
+            else
+            {
+                rt.anchoredPosition = new Vector2(0f, 24f);
+            }
+
+
+
+            if (interaction)
+            {
+                Hide();
+            }
         }
+        
     }
 
     void HandleTextBoxInteraction()
     {
         interaction = true;
     }
+
+    void LoadGameText()
+    {
+        string[] lines = GameText.Get(text_id);
+
+        foreach (string line in lines)
+        {
+            AddTextToPages(line);
+        }
+    }
+
+    void AddTextToPages(string _line)
+    {
+
+    }
+
+
 
 }

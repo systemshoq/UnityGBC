@@ -26,6 +26,8 @@ public class SpeakBlock : MonoBehaviour
         current_textBox = null;
         canvas = GameObject.FindWithTag("Canvas");
         textBox = FindAnyObjectByType<TextBox>();
+
+        textBox.OnTextBoxDestroyed += HandleTextBoxDestruction;
     }
 
     void Update()
@@ -46,18 +48,24 @@ public class SpeakBlock : MonoBehaviour
         player_in_range = false;
     }
 
-    void HandlePlayerInteraction()
+    void HandlePlayerInteraction(SpeakBlock _currentSpeakBlock)
     {
-        // here the TextBox object will be instantiated
-        //GameObject textBox_gameObject = Instantiate(textBox_prefab, canvas.transform);
-        textBox.Show();
-        OnTextBoxCreation?.Invoke();
+        if (_currentSpeakBlock == this)
+        {
+            Debug.Log("Displaying current speak block text box!");
+            // here the TextBox will be activated and the appropraite text will be loaded
+            textBox.Show(text_id);
+            OnTextBoxCreation?.Invoke();
+        }
+        
     }
 
     void HandleTextBoxDestruction()
     {
-        current_textBox = null;
+        player.OnInteractingWithSpeakBlock -= HandlePlayerInteraction;
+        textBox.OnTextBoxDestroyed -= HandleTextBoxDestruction;
+        OnTextBoxDestruction?.Invoke();
+        
     }
-
 
 }

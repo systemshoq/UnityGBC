@@ -35,7 +35,7 @@ public class Player : MonoBehaviour
     public event Action OnItemCollision;
     public event Action OnViewingInventory;
     public event Action OnClosingInventory;
-    public event Action OnInteractingWithSpeakBlock;
+    public event Action<SpeakBlock> OnInteractingWithSpeakBlock;
 
     public bool inventory_key { get; private set; }
 
@@ -166,8 +166,9 @@ public class Player : MonoBehaviour
                 break;
             default:
                 break;
-        }
 
+                
+        }
         // Single place where velocity is applied
         rb.linearVelocity = new Vector2(x_speed, y_speed);
 
@@ -224,7 +225,16 @@ public class Player : MonoBehaviour
     private void OnCollisionExit2D(Collision2D collision)
     {
         if (!collision.gameObject.CompareTag("SpeakBlock")) return;
-        speakBlock_in_range = false;
+        // Only react if this is the block we're currently tracking
+        if (current_speakBlock != null &&
+            collision.gameObject == current_speakBlock.gameObject)
+        {
+            current_speakBlock.OnTextBoxCreation -= HandleTextBoxCreation;
+            current_speakBlock.OnTextBoxDestruction -= HandleTextBoxDestruction;
+            current_speakBlock = null;
+            speakBlock_in_range = false;
+            is_facing_interactive_object = false;
+        }
     }
 
     public void HandleItemCollision(Item item)
@@ -262,7 +272,10 @@ public class Player : MonoBehaviour
 
     void HandleTextBoxDestruction()
     {
+        Debug.Log("Textbox destroyed!");
         player_state = PlayerState.FREE;
+        can_accept_input = true;
+        animator.speed = 1f;
     }
 
     void UpdateWhileCameraTransitioning()
@@ -311,6 +324,7 @@ public class Player : MonoBehaviour
 
     // Null-safe key check (Keyboard.current or the key itself may be null on mobile)
     static bool IsDown(KeyControl key) => key != null && key.isPressed;
+    static bool WasPressed(KeyControl key) => key != null && key.wasPressedThisFrame;
 
     Vector2Int ReadStickDirection()
     {
@@ -366,10 +380,12 @@ public class Player : MonoBehaviour
                 {
                     action_key_cooldown_timer = action_key_cooldown_duration;
                     action_key_pressed = true;
+                    can_accept_input = false;
                     x_speed = 0;
                     y_speed = 0;
+                    animator.speed = 0f;
                     player_state = PlayerState.INTERACTING_WITH_SPEAKBLOCK;
-                    OnInteractingWithSpeakBlock?.Invoke();
+                    OnInteractingWithSpeakBlock?.Invoke(current_speakBlock);
                 } else
                 {
                     action_key_cooldown_timer = action_key_cooldown_duration;
