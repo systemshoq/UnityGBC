@@ -136,7 +136,6 @@ public class Player : MonoBehaviour
     void EnablePhysics()
     {
         startGameUI.OnGameStart -= EnablePhysics;
-        Debug.Log("Physics now in motion!");
     }
 
    
@@ -324,7 +323,6 @@ public class Player : MonoBehaviour
 
     // Null-safe key check (Keyboard.current or the key itself may be null on mobile)
     static bool IsDown(KeyControl key) => key != null && key.isPressed;
-    static bool WasPressed(KeyControl key) => key != null && key.wasPressedThisFrame;
 
     Vector2Int ReadStickDirection()
     {
@@ -370,7 +368,6 @@ public class Player : MonoBehaviour
         }
         if (action_key_cooldown_timer <= 0f)
         {
-
             right_action = IsDown(keyboard?.lKey) || playerControlsUI.rightActionButtonClicked;
             left_action = IsDown(keyboard?.kKey) || playerControlsUI.leftActionButtonClicked;
 
@@ -399,7 +396,6 @@ public class Player : MonoBehaviour
 
                     if (right_action)
                     {
-                        Debug.Log($"{right_action_sprites[action_direction]}");
                         if (right_equipment == 0)
                         {
 
@@ -409,7 +405,6 @@ public class Player : MonoBehaviour
                     }
                     else if (left_action)
                     {
-                        Debug.Log($"{current_direction}");
                         if (left_equipment == 0)
                         {
 
@@ -418,9 +413,6 @@ public class Player : MonoBehaviour
                         left_action = false;
                     }
                 }
-
-                
-
             }
 
             if (inventory_key)
@@ -435,8 +427,6 @@ public class Player : MonoBehaviour
                 action_key_cooldown_timer = action_key_cooldown_duration;
             }
         }
-        
-        
     }
 
     void SetPlayerDirectionSprite()

@@ -118,7 +118,17 @@
 		release Player back to FREE state when the Text Box disappears.
 
 
+12/2/26:
 
+	Text box appears in appropraite screen position depending on player's current Y-axis position. Appropriate text is displayed 
+	for the Speakblock, per a "text_id" that is set in a serializedfield in the editor on the Speakblock object. Player control is released
+	after all pages of text are exhausted for a specific speakblock (text stored in GameText.cs) and text box disappears.
+
+	TODO:
+		* Implement options in a Text box. If there is an option for the player to make, that should be stored similarly to the Text in GameText dictionary.
+		Player should be able to select an option, and then the subsequent action is taken (more text, dialogue stops, etc).
+		Decide whether to select an option in the original Textbox, or a secondary Textbox appears where the player taps or clicks to make said selection.
+		After this, organize classes used in Text display and clean up any unused code.
 
 
 

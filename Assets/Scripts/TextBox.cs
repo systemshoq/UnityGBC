@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using System.Collections.Generic;
+using TMPro;
 
 public class TextBox : MonoBehaviour
 {
@@ -60,6 +61,7 @@ public class TextBox : MonoBehaviour
     public Camera camera;
     public Player player;
     public InGameUI inGameUI;
+    public TMP_Text textMesh;
 
     private RectTransform rt;
 
@@ -72,8 +74,18 @@ public class TextBox : MonoBehaviour
     private string text_id;
     public float uiHeight;
 
-    bool interaction;
+    int page;
+    int page_number;
+    float text_speed;
+    float delay;
+    float text_length;
+    float current_visible_chars_count;
+    string[] text = new string[10];
+    //int[] text_length = new int[10];
+    bool reached_end_of_page;
+    bool current_page_setup;
     bool hidden;
+    bool typing;
     
     public SpeakBlock associated_speakBlock;
 
@@ -83,8 +95,7 @@ public class TextBox : MonoBehaviour
     public Image image;
     public Button button;
 
-    public void Show(String _textID) { hidden = false; image.enabled = true; button.interactable = true; text_id = "Test"; LoadGameText(); }
-    public void Hide() { hidden = true; image.enabled = false; button.interactable = false; text_id = ""; OnTextBoxDestroyed?.Invoke() ; }
+    
 
 
     void Awake()
@@ -93,9 +104,6 @@ public class TextBox : MonoBehaviour
         
 
         sr = GetComponent<SpriteRenderer>();
-        
-
-        
 
         textBox_x = viewLeft;
         textBox_y = viewTop - 96;
@@ -131,6 +139,7 @@ public class TextBox : MonoBehaviour
         player = FindAnyObjectByType<Player>();
         uiHeight = 16f; // UI_HEIGHT in world units
         rt = GetComponent<RectTransform>();
+        textMesh = GetComponentInChildren<TMP_Text>();
 
         viewH = camera.orthographicSize * 2f;
         viewW = viewH * camera.aspect;
@@ -138,6 +147,15 @@ public class TextBox : MonoBehaviour
         viewRight = camera.transform.position.x + viewW / 2f;
         viewTop = camera.transform.position.y + viewH / 2f;
         viewBottom = camera.transform.position.y - viewH / 2f;
+
+        page = 0;
+        page_number = 0;
+        current_visible_chars_count = 0f;
+        //text_length[0] = text[0]?.Length ?? 0; 
+        text_speed = 30f;
+        delay = 1f / text_speed;
+        current_page_setup = false;
+        typing = false;
 
         image = GetComponent<Image>();
         button = GetComponent<Button>();
@@ -150,12 +168,33 @@ public class TextBox : MonoBehaviour
     private void Start()
     {
         textBox_image_button.onClick.AddListener(HandleTextBoxInteraction);
-
-        
     }
 
     void Update()
     {
+        if (!hidden)
+        {
+            if (!current_page_setup)
+            {
+                textMesh.text = text[page];
+                textMesh.maxVisibleCharacters = 0;
+                current_visible_chars_count = 0;
+                text_length = text[page].Length;
+                typing = true;
+                current_page_setup = true;
+            }
+            if (typing)
+            {
+                current_visible_chars_count += text_speed * Time.deltaTime;
+                textMesh.maxVisibleCharacters = (int)current_visible_chars_count;
+
+                if (textMesh.maxVisibleCharacters >= text_length)
+                {
+                    typing = false;
+                }
+            }
+        }
+
         /*
         if (!has_been_setup)
         {
@@ -216,38 +255,62 @@ public class TextBox : MonoBehaviour
             }
         }
         */
-        if (!hidden)
-        {
-            // set height of TextBox based on player's y-location on screen
-            float player_y = player.transform.position.y;
-            if (player_y >= viewTop - (viewH / 2))
-            {
-                rt.anchoredPosition = new Vector2(0f, -42f);
-            }
-            else
-            {
-                rt.anchoredPosition = new Vector2(0f, 24f);
-            }
-
-
-
-            if (interaction)
-            {
-                Hide();
-            }
-        }
         
+        
+    }
+
+    public void Show(String _textID)
+    {
+        textMesh.enabled = true;
+        text_id = _textID;
+
+        // set height of TextBox based on player's y-location on screen
+        float player_y = player.transform.position.y;
+        if (player_y >= viewTop - (viewH / 2))
+        {
+            rt.anchoredPosition = new Vector2(0f, -42f);
+        }
+        else
+        {
+            rt.anchoredPosition = new Vector2(0f, 24f);
+        }
+
+        LoadGameText();
+        hidden = false;
+        image.enabled = true;
+        button.interactable = true;
+    }
+
+    public void Hide()
+    {
+        hidden = true;
+        image.enabled = false;
+        button.interactable = false;
+        textMesh.enabled = false;
+        current_page_setup = false;
+        text_id = "Test";
+        OnTextBoxDestroyed?.Invoke();
     }
 
     void HandleTextBoxInteraction()
     {
-        interaction = true;
+        if (page < page_number - 1)
+        {
+            page++;
+            current_page_setup = false;
+        } else
+        {
+            page = 0;
+            page_number = 0;
+            Array.Clear(text, 0, text.Length);
+            Hide();
+        }
+        
     }
 
     void LoadGameText()
     {
         string[] lines = GameText.Get(text_id);
-
         foreach (string line in lines)
         {
             AddTextToPages(line);
@@ -256,9 +319,7 @@ public class TextBox : MonoBehaviour
 
     void AddTextToPages(string _line)
     {
-
+        text[page_number] = _line;
+        page_number++;
     }
-
-
-
 }

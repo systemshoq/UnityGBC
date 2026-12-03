@@ -5,7 +5,8 @@ public class GameText
 {
     public static Dictionary<string, string[]> dictionary = new Dictionary<string, string[]>
     {
-        ["Test"] = new[] {"Howdy neighbor", "AHHHHHHH!"},
+        ["Test1"] = new[] {"Howdy neighbor", "AHHHHHHH!"},
+        ["Test2"] = new[] {"What's up bro", "You good?", ". . ."},
     };
 
     public static string[] Get(string id)

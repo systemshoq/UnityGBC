@@ -7,8 +7,9 @@ public class SpeakBlock : MonoBehaviour
     public TextBox textBox;
 
     [SerializeField] private GameObject canvas;
+    [SerializeField] private String text_id;
 
-    public string text_id { get; private set; }
+    //public string text_id { get; private set; }
     public bool can_interact { get; private set; }
     public bool player_in_range { get; private set; }
 
@@ -26,8 +27,6 @@ public class SpeakBlock : MonoBehaviour
         current_textBox = null;
         canvas = GameObject.FindWithTag("Canvas");
         textBox = FindAnyObjectByType<TextBox>();
-
-        textBox.OnTextBoxDestroyed += HandleTextBoxDestruction;
     }
 
     void Update()
@@ -52,7 +51,7 @@ public class SpeakBlock : MonoBehaviour
     {
         if (_currentSpeakBlock == this)
         {
-            Debug.Log("Displaying current speak block text box!");
+            textBox.OnTextBoxDestroyed += HandleTextBoxDestruction;
             // here the TextBox will be activated and the appropraite text will be loaded
             textBox.Show(text_id);
             OnTextBoxCreation?.Invoke();
@@ -62,10 +61,8 @@ public class SpeakBlock : MonoBehaviour
 
     void HandleTextBoxDestruction()
     {
-        player.OnInteractingWithSpeakBlock -= HandlePlayerInteraction;
         textBox.OnTextBoxDestroyed -= HandleTextBoxDestruction;
         OnTextBoxDestruction?.Invoke();
-        
     }
 
 }
