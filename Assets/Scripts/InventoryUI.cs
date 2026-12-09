@@ -20,8 +20,6 @@ public class InventoryUI : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    
-
     void HandleDisplayingOpenInventory()
     {
         if (!inventory_visible)
@@ -45,6 +43,12 @@ public class InventoryUI : MonoBehaviour
         }
     }
 
+    void OnItemClicked(Item item)
+    {
+        Debug.Log("Clicked " + item.item_name);
+        // equip, use, show description, etc.
+    }
+
     void CreateSlot(Item item)
     {
         GameObject slot = new GameObject("Slot_" + item.item_name,
@@ -61,12 +65,6 @@ public class InventoryUI : MonoBehaviour
         button.onClick.AddListener(() => OnItemClicked(item));
 
         slots.Add(slot);
-    }
-
-    void OnItemClicked(Item item)
-    {
-        Debug.Log("Clicked " + item.item_name);
-        // equip, use, show description, etc.
     }
 
     void ClearSlots()

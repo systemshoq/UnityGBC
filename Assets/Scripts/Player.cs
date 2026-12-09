@@ -241,10 +241,9 @@ public class Player : MonoBehaviour
         switch (item.item_type)
         {
             case Item.ItemType.COLLECTIBLE:
-                //inventory[inventory_count] = item;
                 inventory_count++;
-
                 bool _itemPlacedInInventory = false;
+
                 for (int i = 0; i < inventory.GetLength(0); i++)
                 {
                     for (int j = 0; j < inventory.GetLength(1); j++)

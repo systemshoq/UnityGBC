@@ -1,7 +1,5 @@
 using System;
-using System.Xml.Linq;
 using UnityEngine;
-using static ItemManager;
 
 public class Item : MonoBehaviour
 {
@@ -38,7 +36,7 @@ public class Item : MonoBehaviour
 
     void Update()
     {
-        switch(name)
+        switch(item_name)
         {
             case "book":
                 break;
@@ -57,8 +55,6 @@ public class Item : MonoBehaviour
 
     void HandlePlayerCollision()
     {
-
-        Debug.Log("colliding with player/item____HANDLE");
         if (player.player_state == Player.PlayerState.FREE)
         {
             switch (item_type)

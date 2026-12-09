@@ -106,20 +106,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a62e055885433d468422f4cf5dd213a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  name: 
-  description: 
-  sprite_path: 
-  equipped: 0
-  strength: 0
-  mainWeaponRightHitbox: 0
-  mainWeaponUpHitbox: 0
-  mainWeaponDownHitbox: 0
-  mainWeaponLeftHitbox: 0
-  value: 0
-  itemType: 0
-  currentMenuLevel: 0
-  currentMenuPosition: 0
-  acquired: 0
+  player: {fileID: 0}
+  <item_name>k__BackingField: 
+  <description>k__BackingField: 
+  <sprite_path>k__BackingField: 
+  <equipped>k__BackingField: 0
+  <acquired>k__BackingField: 0
+  <strength>k__BackingField: 0
+  <value>k__BackingField: 0
+  <item_type>k__BackingField: 0
+  <mainWeaponRightHitbox>k__BackingField: 0
+  <mainWeaponUpHitbox>k__BackingField: 0
+  <mainWeaponDownHitbox>k__BackingField: 0
+  <mainWeaponLeftHitbox>k__BackingField: 0
+  <currentMenuLevel>k__BackingField: 0
+  <currentMenuPosition>k__BackingField: 0
 --- !u!61 &4372358510904969560
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -164,5 +165,5 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.0001, y: 0.0001}
+  m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
