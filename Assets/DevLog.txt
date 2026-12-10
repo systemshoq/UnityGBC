@@ -131,6 +131,18 @@
 		After this, organize classes used in Text display and clean up any unused code.
 
 
+12/9/26:
+
+	Item refactored to ItemToPickUp, and Item class now used to define all items in game. ItemToPickUp is set to an Item object from the Item dictionary upon
+	creation, based on the Item_Name given to it in the editor (can also be created in code by feeding an item_name). Player can pick up ItemToPickUp and adds
+	the Item object info into the player's inventory.
+
+	TODO:
+		* When openning inventory after picking up an item, does not display properly. Need to read through InventoryUI script and alter in order to properly access
+		and display Item sprite. Also, need to only display item description when said item is clicked. Need to add way to equip item. After object can display properly
+		in inventory, and is obvious when player clicks on it (maybe make sprite larger, or display brackets around selected item) and description is displayed on 
+		inventory text box, add way to equip item. This will involve adding sprite animations for when player does an action with a sprite equiped, for each item. 
+		Reference GameMaker project for specifics.
 
 
 

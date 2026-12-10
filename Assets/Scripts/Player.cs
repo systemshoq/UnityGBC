@@ -236,9 +236,9 @@ public class Player : MonoBehaviour
         }
     }
 
-    public void HandleItemCollision(Item item)
+    public void HandleItemCollision(ItemToPickUp _item)
     {
-        switch (item.item_type)
+        switch (_item.item.item_type)
         {
             case Item.ItemType.COLLECTIBLE:
                 inventory_count++;
@@ -250,7 +250,7 @@ public class Player : MonoBehaviour
                     {
                         if (inventory[i, j] == null && _itemPlacedInInventory == false)
                         {
-                            inventory[i, j] = item;
+                            inventory[i, j] = _item.item;
                             inventory[i, j].currentMenuLevel = i;
                             inventory[i, j].currentMenuPosition = j;
                             _itemPlacedInInventory = true;

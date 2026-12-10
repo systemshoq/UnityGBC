@@ -1,11 +1,10 @@
-using System;
+using System.Collections.Generic;
 using UnityEngine;
+using static UnityEditor.Progress;
 
-public class Item : MonoBehaviour
+public class Item
 {
     public enum ItemType { CONSUMABLE, COLLECTIBLE, PERMANENT_WEAPON, GEM }
-
-    public Player player;
 
     [field: SerializeField] public string item_name { get; private set; }
     [field: SerializeField] public string description { get; private set; }
@@ -22,51 +21,61 @@ public class Item : MonoBehaviour
     [field: SerializeField] public int currentMenuLevel { get; set; }
     [field: SerializeField] public int currentMenuPosition { get; set; }
 
-    public event Action OnPlayerCollision;
+    public static Dictionary<string, Item> item_dictionary = new Dictionary<string, Item>();
 
-
-
-    private string[] item_names = { "book",  "book_2"};
-
-    private void Start()
+    public Item(string _itemName, string _description, string _spritePath, bool _equipped,
+                bool _acquired, float _strength, float _value, ItemType _itemType,
+                int _mainWeaponRightHitbox, int _mainWeaponUpHitbox, int _mainWeaponDownHitbox, int _mainWeaponLeftHitbox)
     {
-        player = FindAnyObjectByType<Player>();
-        player.OnItemCollision += HandlePlayerCollision;
+        item_name = _itemName;
+        this.description = _description;
+        sprite_path = _spritePath;
+        this.equipped = _equipped;
+        this.acquired = _acquired;
+        this.strength = _strength;
+        this.value = _value;
+        item_type = _itemType;
+        mainWeaponRightHitbox = _mainWeaponRightHitbox;
+        mainWeaponUpHitbox = _mainWeaponUpHitbox;
+        mainWeaponDownHitbox = _mainWeaponDownHitbox;
+        mainWeaponLeftHitbox = _mainWeaponLeftHitbox;
     }
 
-    void Update()
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    public static void Init()
     {
-        switch(item_name)
+        var book = new Item(
+            "book",
+            "Dumbass, nerd ass, lame ass book",
+            "Sprites/Items/book",
+            false,
+            false,
+            0,
+            0,
+            ItemType.COLLECTIBLE,
+            1,
+            1,
+            1,
+            1
+            );
+
+        item_dictionary.Add(book.item_name, book);
+    }     
+
+
+    public static Item Get(string id)
+    {
+        if (string.IsNullOrEmpty(id))
         {
-            case "book":
-                break;
-            case "book_2":
-                break;
-            default:
-                break;
+            Debug.LogWarning("Inventory.Get called with a null or empty id");
+            return null;
         }
+
+        if (item_dictionary.TryGetValue(id, out Item item))
+            return item;
+
+        Debug.LogWarning("Missing item id: " + id);
+        return null;
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (!collision.CompareTag("Player")) return;
-        HandlePlayerCollision();
-    }
-
-    void HandlePlayerCollision()
-    {
-        if (player.player_state == Player.PlayerState.FREE)
-        {
-            switch (item_type)
-            {
-                case ItemType.COLLECTIBLE:
-                    gameObject.SetActive(false);
-                    acquired = true;
-                    player.HandleItemCollision(this);
-                    break;
-                default:
-                    break;
-            }
-        }
-    }
 }

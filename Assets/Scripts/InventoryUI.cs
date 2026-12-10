@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,14 +10,19 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] private Transform slotContainer;
 
     public Player player;
-    private bool inventory_visible = false;
+    public bool inventory_visible { get; private set; }
     private readonly List<GameObject> slots = new List<GameObject>();
+
+    public event Action OnDisplayingInventoryUI;
+    public event Action OnHideInventoryUI;
+    public event Action<Item> OnItemClicked;
 
     void Start()
     {
         player = FindAnyObjectByType<Player>();
         player.OnViewingInventory += HandleDisplayingOpenInventory;
         player.OnClosingInventory += HandleClosingInventory;
+        inventory_visible = false;
         gameObject.SetActive(false);
     }
 
@@ -26,6 +32,7 @@ public class InventoryUI : MonoBehaviour
         {
             inventory_visible = true;
             gameObject.SetActive(true);
+            OnDisplayingInventoryUI?.Invoke();
         }
 
         ClearSlots(); // avoid duplicates if this fires more than once
@@ -43,9 +50,10 @@ public class InventoryUI : MonoBehaviour
         }
     }
 
-    void OnItemClicked(Item item)
+    void ItemClicked(Item _item)
     {
-        Debug.Log("Clicked " + item.item_name);
+        Debug.Log("Clicked " + _item.item_name);
+        OnItemClicked?.Invoke(_item);
         // equip, use, show description, etc.
     }
 
@@ -55,14 +63,14 @@ public class InventoryUI : MonoBehaviour
             typeof(RectTransform), typeof(Image), typeof(Button));
         slot.transform.SetParent(slotContainer, false);
 
-        SpriteRenderer sr = item.GetComponent<SpriteRenderer>();
+        //SpriteRenderer sr = item.GetComponent<SpriteRenderer>();
 
         Image img = slot.GetComponent<Image>();
-        img.sprite = sr != null ? sr.sprite : null;
-        img.preserveAspect = true;
+        //img.sprite = sr != null ? sr.sprite : null;
+        //img.preserveAspect = true;
 
         Button button = slot.GetComponent<Button>();
-        button.onClick.AddListener(() => OnItemClicked(item));
+        button.onClick.AddListener(() => ItemClicked(item));
 
         slots.Add(slot);
     }
@@ -80,5 +88,6 @@ public class InventoryUI : MonoBehaviour
     {
         inventory_visible = false;
         gameObject.SetActive(false);
+        OnHideInventoryUI?.Invoke();
     }
 }
