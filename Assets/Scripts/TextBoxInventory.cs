@@ -11,6 +11,7 @@ public class TextBoxInventory : MonoBehaviour
     void Start()
     {
         textMesh = GetComponentInChildren<TMP_Text>();
+        textMesh.text = "";
         inventoryUI = FindAnyObjectByType<InventoryUI>();
         inventoryUI.OnDisplayingInventoryUI += HandleInventoryUIActive;
         inventoryUI.OnHideInventoryUI += HandleInventoryUIHide;
@@ -38,6 +39,7 @@ public class TextBoxInventory : MonoBehaviour
     void HandleInventoryUIHide()
     {
         inventoryUI_visible = false;
+        textMesh.text = "";
         gameObject.SetActive(false);
     }
 

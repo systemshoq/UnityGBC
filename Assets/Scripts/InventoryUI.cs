@@ -63,15 +63,22 @@ public class InventoryUI : MonoBehaviour
             typeof(RectTransform), typeof(Image), typeof(Button));
         slot.transform.SetParent(slotContainer, false);
 
-        //SpriteRenderer sr = item.GetComponent<SpriteRenderer>();
+        SpriteRenderer sr = slot.GetComponent<SpriteRenderer>();
 
         Image img = slot.GetComponent<Image>();
-        //img.sprite = sr != null ? sr.sprite : null;
-        //img.preserveAspect = true;
+        Sprite sprite = Resources.Load<Sprite>(item.sprite_path);
+        if (sprite != null)
+        {
+            img.sprite = sprite;
+            img.preserveAspect = true;
+        }
+        else
+        {
+            Debug.LogWarning($"Sprite not found at path '{item.sprite_path}' for {item.item_name}");
+        }
 
         Button button = slot.GetComponent<Button>();
         button.onClick.AddListener(() => ItemClicked(item));
-
         slots.Add(slot);
     }
 

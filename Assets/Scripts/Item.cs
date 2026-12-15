@@ -58,8 +58,23 @@ public class Item
             1,
             1
             );
-
         item_dictionary.Add(book.item_name, book);
+
+        var book_2 = new Item(
+            "book_2",
+            "This one is red, and cool as hell",
+            "Sprites/Items/book_2",
+            false,
+            false,
+            0,
+            0,
+            ItemType.COLLECTIBLE,
+            1,
+            1,
+            1,
+            1
+            );
+        item_dictionary.Add(book_2.item_name, book_2);
     }     
 
 

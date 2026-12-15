@@ -145,5 +145,17 @@
 		Reference GameMaker project for specifics.
 
 
+12/14/26:
+
+	In inventory menu, text box now only displays the object description when it is clicked on, and changes description if another object is clicker. Text box is reset
+	every time the player exits the menu. 
+
+	TODO:
+		* Need to add items that can be equipped, maybe even the collectible items. First and foremost, add a sword. In the inventory menu,
+		it should be obvious when a specific object is clicked (maybe make sprite larger, or display brackets around selected item) and add way to equip item. 
+		This will involve adding sprite animations for when player does an action with a sprite equiped, for each item. 
+		Reference GameMaker project for specifics.
+
+
 
 

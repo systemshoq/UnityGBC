@@ -20,6 +20,7 @@ public class ItemToPickUp : MonoBehaviour
         Debug.Log(item.item_name);
         
         Sprite sprite = Resources.Load<Sprite>(item.sprite_path);
+        Debug.Log($"sprite path: {item.sprite_path}");
 
         if (sprite != null)
         {
