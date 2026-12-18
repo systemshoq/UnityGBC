@@ -14,18 +14,20 @@ public class Item
     [field: SerializeField] public float strength { get; private set; }
     [field: SerializeField] public float value { get; private set; }
     [field: SerializeField] public ItemType item_type { get; private set; }
-    [field: SerializeField] public int mainWeaponRightHitbox { get; private set; }
-    [field: SerializeField] public int mainWeaponUpHitbox { get; private set; }
-    [field: SerializeField] public int mainWeaponDownHitbox { get; private set; }
-    [field: SerializeField] public int mainWeaponLeftHitbox { get; private set; }
+    [field: SerializeField] public int[] itemHitboxes { get; private set; }
+    [field: SerializeField] public int[] itemUseSprites { get; private set; }
+    [field: SerializeField] public int itemRightHitbox { get; private set; }
+    [field: SerializeField] public int itemUpHitbox { get; private set; }
+    [field: SerializeField] public int itemDownHitbox { get; private set; }
+    [field: SerializeField] public int itemLeftHitbox { get; private set; }
     [field: SerializeField] public int currentMenuLevel { get; set; }
     [field: SerializeField] public int currentMenuPosition { get; set; }
 
     public static Dictionary<string, Item> item_dictionary = new Dictionary<string, Item>();
 
     public Item(string _itemName, string _description, string _spritePath, bool _equipped,
-                bool _acquired, float _strength, float _value, ItemType _itemType,
-                int _mainWeaponRightHitbox, int _mainWeaponUpHitbox, int _mainWeaponDownHitbox, int _mainWeaponLeftHitbox)
+                bool _acquired, float _strength, float _value, ItemType _itemType, int[] _itemHitboxes, int[] _itemUseSprites,
+                int _itemRightHitbox, int _itemUpHitbox, int _itemDownHitbox, int _itemLeftHitbox)
     {
         item_name = _itemName;
         this.description = _description;
@@ -35,10 +37,12 @@ public class Item
         this.strength = _strength;
         this.value = _value;
         item_type = _itemType;
-        mainWeaponRightHitbox = _mainWeaponRightHitbox;
-        mainWeaponUpHitbox = _mainWeaponUpHitbox;
-        mainWeaponDownHitbox = _mainWeaponDownHitbox;
-        mainWeaponLeftHitbox = _mainWeaponLeftHitbox;
+        this.itemHitboxes = _itemHitboxes;
+        this.itemUseSprites = _itemUseSprites;
+        itemRightHitbox = _itemRightHitbox;
+        itemUpHitbox = _itemUpHitbox;
+        itemDownHitbox = _itemDownHitbox;
+        itemLeftHitbox = _itemLeftHitbox;
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -53,6 +57,14 @@ public class Item
             0,
             0,
             ItemType.COLLECTIBLE,
+            new int[4] { Animator.StringToHash("attack_right_fist"), 
+                         Animator.StringToHash("attack_right_fist"), 
+                         Animator.StringToHash("attack_right_fist"), 
+                         Animator.StringToHash("attack_right_fist") },
+            new int[4] { Animator.StringToHash("attack_right_fist"),
+                         Animator.StringToHash("attack_right_fist"),
+                         Animator.StringToHash("attack_right_fist"),
+                         Animator.StringToHash("attack_right_fist") },
             1,
             1,
             1,
@@ -69,6 +81,14 @@ public class Item
             0,
             0,
             ItemType.COLLECTIBLE,
+            new int[4] { Animator.StringToHash("attack_right_fist"),
+                         Animator.StringToHash("attack_right_fist"),
+                         Animator.StringToHash("attack_right_fist"),
+                         Animator.StringToHash("attack_right_fist") },
+            new int[4] { Animator.StringToHash("attack_right_fist"),
+                         Animator.StringToHash("attack_right_fist"),
+                         Animator.StringToHash("attack_right_fist"),
+                         Animator.StringToHash("attack_right_fist") },
             1,
             1,
             1,

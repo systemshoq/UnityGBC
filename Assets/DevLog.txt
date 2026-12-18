@@ -156,6 +156,19 @@
 		This will involve adding sprite animations for when player does an action with a sprite equiped, for each item. 
 		Reference GameMaker project for specifics.
 
+12/17/26:
+	
+	Decided that in order to implement sprites for each item when using while equipped, I will default to an action sprite for the player,
+	and the display of the sprite for each item will be handled by another object, or perhaps another script attached to the player object.
+	So the player sprite will animate when action button is pressed, relative to the item being used. 
 
+	TODO:
+		* Create sprite for player raising item up, as if presenting it. This will be used for collectibles or key items, that are not meant to be used as weapons.
+		* Player should animate sprite relative to what is equipped. For the most part, if item being used is a swingable weapon, player will animate with punch sprite
+		* Item usage will animate via some other script, when action key is pressed and player has said item equipped. 
+		* Item script should have relative hitbox. Need to reference how player hitbox works and apply same thing to item. Item should probably act as a trigger, so that 
+		it can pass through other objects. 
+		* Item should detect when it collides/passes through interactible objects, and send proper signals to said objects. Handle accordingly. 
+		* Revisit Item.cs for what is necessary in Item object constructor.
 
 
